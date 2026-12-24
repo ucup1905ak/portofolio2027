@@ -2,6 +2,15 @@
 
 Keep a Changelog format, SemVer.
 
+## [1.1.0] - 2026-12-24
+
+### Changed
+- Client-side rendering: `build.py` now writes `data/content.json` and `data/posts.json` from `content.md` and `posts/*.md`, and `js/app.js` renders each route from that JSON. The HTML files are thin shells (head, nav, footer, `<main data-page>`).
+- Added the Topic Cards project (`topic.farelino.cloud`) — nine projects.
+
+### Added
+- `data/content.json`, `data/posts.json`, `js/app.js`.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added

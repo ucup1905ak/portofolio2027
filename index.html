@@ -20,48 +20,8 @@
     <nav id="nav-links" class="nav__links" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="academia.html">Academia</a><a href="creative.html">Creative</a><a href="blog.html">Blog</a></nav>
   </div>
 </header>
-<main>
-
-<section class="hero">
-  <div class="wrap hero__grid">
-    <div class="hero__head">
-      <div class="eyebrow">Software Engineering · Nanjing, China</div>
-      <h1 class="hero__name">Farelino<br>Alexander Kim</h1>
-      <div class="hero__cn">金卫天</div>
-    </div>
-    <div class="hero__photo">
-      <img src="assets/portrait.jpg" alt="Portrait of Farelino Alexander Kim" width="1100" height="1467">
-    </div>
-    <div class="hero__body">
-      <p class="hero__role">Informatics student · Software developer</p>
-      <p class="hero__tagline">I build and ship self-hosted web applications and AI systems.</p>
-      <p class="hero__intro">Informatics student at Universitas Atma Jaya Yogyakarta (GPA 3.92/4.00), currently in the 2+2 Software Engineering programme at Nanjing Xiaozhuang University — leading a 46-member student association as president and teaching C programming as a teaching assistant.</p>
-      <div class="buttons">
-        <a class="btn btn--primary" href="projects.html">Projects</a>
-        <a class="btn" href="academia.html">Academia</a>
-        <a class="btn" href="mailto:alexanderkimf@gmail.com">Email</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="eyebrow">Now</div>
-    <div class="now"><div class="now__item"><div class="eyebrow">STUDYING</div><div class="now__title">Nanjing Xiaozhuang University</div><div class="now__detail">2+2 Software Engineering · 2026–2028</div></div><div class="now__item"><div class="eyebrow">LEADING</div><div class="now__title">HIMAFORKA President</div><div class="now__detail">46-member association · Oct 2025 – Oct 2026</div></div><div class="now__item"><div class="eyebrow">TEACHING</div><div class="now__title">Teaching Assistant, C Programming</div><div class="now__detail">Atma Jaya Yogyakarta University · Feb – Jul 2026</div></div></div>
-  </div>
-</section>
-
-<section class="section section--top-rule">
-  <div class="wrap">
-    <div class="section__head">
-      <div class="eyebrow">Featured work</div>
-      <a class="link-more" href="projects.html">All projects →</a>
-    </div>
-    <div class="cards"><a class="card" href="projects/neko.html"><div class="chips"><span class="chip chip--status">private</span><span class="chip">Python</span><span class="chip">SQLite FTS5</span><span class="chip">MCP</span></div><h3 class="card__title">Behavioural AGI Harness (Neko)</h3><p class="card__summary">Autonomous personal AI agent that runs as a continuing self rather than a chat session.</p><span class="card__more">View →</span></a><a class="card" href="projects/health.html"><div class="chips"><span class="chip chip--status">live</span><span class="chip">Cloudflare Workers</span><span class="chip">D1</span><span class="chip">PWA</span></div><h3 class="card__title">Health Tracker</h3><p class="card__summary">Cloudflare Worker + D1 PWA for logging daily health metrics and reading trends.</p><span class="card__more">View →</span></a><a class="card" href="academia/weex-pos.html"><div class="chips"><span class="chip chip--status">2nd Place · I-WEEK #6</span></div><h3 class="card__title">Point of Sales — I-WEEK #6</h3><p class="card__summary">2nd Place (Juara 2), Point of Sales Competition — national level.</p><span class="card__more">View →</span></a></div>
-  </div>
-</section>
-
+<main id="app" data-page="home" data-root="">
+<noscript><p class="note">This site renders with JavaScript — please enable it.</p></noscript>
 </main>
 <footer class="footer">
   <div class="wrap footer__inner">
@@ -74,6 +34,7 @@
     <p class="footer__line">Farelino Alexander Kim · Nanjing · 2026</p>
   </div>
 </footer>
+<script type="module" src="js/app.js"></script>
 <script type="module" src="js/nav.js"></script>
 </body>
 </html>

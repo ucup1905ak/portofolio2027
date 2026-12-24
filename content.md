@@ -234,6 +234,34 @@ Rules: `- key: value` lines; repeat a key for several bullets; lines with `[add`
 #### Supporting Evidence
 - Links: https://wordle.farelino.cloud
 
+### project/topic
+- title: Topic Cards
+- summary: One-page conversation card deck — 100 questions in Chinese, English and Indonesian.
+- stack: HTML, CSS, JavaScript
+- status: live
+- link: https://topic.farelino.cloud
+
+#### Basic Information
+- Title / Position: Topic Cards, personal project
+- Organization / Project: Personal project — live at topic.farelino.cloud
+- Location: Nanjing, China
+- Start and end dates: 2026
+- Type: Personal project
+
+#### Background
+- Purpose of the role: A shared conversation of one card at a time — the question in Chinese (with pinyin), English and Indonesian, across four areas: friendship, school, lifestyle and personal.
+
+#### Contributions
+- What I personally did: Single static page (index.html + topics.js) that deals a random card from a shuffled deck per area; click to flip, Space deals the next card; no build step, no server, no tracking, no accounts.
+- What I personally did: Question bank of 100 questions in docs/question-bank.md; build_topics.py regenerates topics.js with pinyin.
+
+#### Results & Achievements
+- Outcome: A one-page conversation deck of 100 cards in three languages, live at topic.farelino.cloud.
+- Measurable outcomes: 100 questions across 4 areas (25 per area); no repeat until an area's 25 are shown; three languages on every card.
+
+#### Supporting Evidence
+- Links: https://topic.farelino.cloud
+
 ### project/magernomore
 - title: MagerNoMore
 - summary: Java desktop project-management system with Gantt, Board, Table and List views.

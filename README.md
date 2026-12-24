@@ -15,11 +15,11 @@
 
 ## What it is
 
-A static portfolio (21 pages) built by a single Python script from one Markdown content file. No backend, no framework, no database. The site runs from any static host and opens directly from disk.
+A static portfolio (22 pages) served from GitHub Pages. `build.py` turns one Markdown file (`content.md`) and `posts/*.md` into JSON (`data/content.json`, `data/posts.json`) plus one thin HTML shell per route; `js/app.js` renders each page in the browser from that JSON. No backend, no framework, no database.
 
 - **Home** — hero with portrait, Now strip, featured work
 - **About** — intro, summary, specializations, skills, beyond academics
-- **Projects** — 8 project cards + 8 detail pages (six Experience Documentation blocks)
+- **Projects** — 9 project cards + 9 detail pages (six Experience Documentation blocks)
 - **Experience** — professional and leadership timelines
 - **Academia** — awards, horizontal academic timeline, story, certifications + 5 detail pages
 - **Creative** — 8 subsection cards with media placeholders
@@ -29,27 +29,29 @@ A static portfolio (21 pages) built by a single Python script from one Markdown 
 
 | Command | What it does |
 |---|---|
-| `python build.py` | Regenerate every HTML page from `content.md` and `posts/*.md` |
-| `python -m http.server 8791` | Preview locally at http://127.0.0.1:8791 (needed for the ES module nav script) |
+| `python build.py` | Parse `content.md` and `posts/*.md` -> `data/*.json`, and rewrite the HTML shells |
+| `python -m http.server 8791` | Preview locally at http://127.0.0.1:8791 (the fetch of `data/*.json` needs http, not `file://`) |
 
 ## Working on content
 
 - Page copy, project detail blocks, experience entries and academia details live in **`content.md`**.
 - Blog posts: add `posts/<slug>.md` with `title`, `date`, `summary` front matter, then run `python build.py`.
 - Lines containing `[add` are dropped by the build — put a real fact there or delete the line.
-- Generated pages (`*.html`, `projects/`, `academia/`, `blog/`) are committed; edit `content.md`, not the HTML.
+- Generated files (`data/*.json`, the `*.html` shells) are committed; edit `content.md`, not the HTML or JSON.
 
 ## Layout
 
 ```
 portofolio2027/
-+-- build.py          content.md + posts/*.md -> HTML
++-- build.py          content.md + posts/*.md -> data/*.json + HTML shells
 +-- content.md        all site copy (source of truth)
 +-- posts/            blog posts (Markdown)
++-- data/             content.json, posts.json (generated)
 +-- css/style.css     the whole stylesheet
++-- js/app.js         client renderer: page from data-page + JSON
 +-- js/nav.js         mobile menu toggle
 +-- assets/           portrait, favicon, OG image, CV PDF
-+-- *.html            generated pages
++-- *.html            HTML shells (one per route)
 +-- docs/PLANNING.md  open items
 ```
 
