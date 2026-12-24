@@ -30,6 +30,7 @@
 //   D["CREATIVE"]        {"creative/<nn-name>": entry}
 //   D["ORDER"]           {"projects": [...], "academia": [...]}  display order
 //   entry = { meta: {field: [value]}, blocks: {name: [[field, value]]}, items: [[field, value]] }
+//   creative entries also carry links: [[label, kind, url]] (Google Drive assets)
 //   posts (data/posts.json) = [{slug, title, date, summary, body}]
 
 import { initMotion } from "./motion.js";
@@ -549,25 +550,36 @@ function buildAcademiaDetail(D, slug) {
 `;
 }
 
+// creativeLinks(links) — [[label, kind, url]] -> <ul class="creative__links">
+// of external Google Drive links. "" when the section has no links.
+function creativeLinks(links) {
+  if (!links || !links.length) return "";
+  const rows = links.map(
+    ([label, kind, url]) =>
+      `<li><a href="${plain(url)}" target="_blank" rel="noopener">${esc(label)}` +
+      `${kind ? ` <span class="creative__kind">${esc(kind)}</span>` : ""}</a></li>`
+  );
+  return `<ul class="creative__links">${rows.join("")}</ul>`;
+}
+
 // buildCreative(D) — creative.html: one .creative row per D["CREATIVE"] entry,
 // sorted by key (so 01-…, 02-… stay in order). The number shown is the "01"
-// prefix of the key (split on "/" then on "-"). Each row has a small placeholder
-// strip of 3 media slots (shortcut: 3 fixed slots, no real media yet).
+// prefix of the key (split on "/" then on "-"). Each row lists its Drive assets.
 function buildCreative(D) {
   const copy = D["PAGE COPY"];
   const creative = D["CREATIVE"];
   let blocks = "";
   for (const key of Object.keys(creative).sort()) {
-    const meta = creative[key].meta;
+    const entry = creative[key];
+    const meta = entry.meta;
     const num = key.split("/").pop().split("-")[0];
-    const slots = '<div class="media-slot media-slot--small"><span>media</span></div>'.repeat(3);
     blocks +=
       '<article class="creative">' +
       `<div class="creative__num">${icon(CREATIVE_ICONS[num])}${plain(num)}</div>` +
       '<div class="creative__body">' +
       `<h3>${plain(first(meta, "title"))}</h3>` +
       `<p>${plain(first(meta, "description"))}</p>` +
-      `<div class="media-strip">${slots}</div>` +
+      creativeLinks(entry.links) +
       "</div></article>";
   }
   return `
@@ -576,6 +588,7 @@ function buildCreative(D) {
     <div class="eyebrow">Creative &amp; Multimedia</div>
     <h1>Production, sound, image</h1>
     <p class="lead">${plain(first((copy.creative || {}).meta || {}, "Intro"))}</p>
+    <p class="note">Every item opens a source file or folder in Google Drive.</p>
   </div>
 </section>
 

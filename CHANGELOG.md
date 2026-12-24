@@ -2,6 +2,15 @@
 
 Keep a Changelog format, SemVer.
 
+## [1.7.0] - 2026-12-24
+
+### Added
+- Creative page lists real Google Drive assets: 78 links across 6 sections (02 audio, 03 video, 04 photography, 05 graphic design, 06 visual identities, 08 infrastructure), from `docs/creative_multimedia_portfolio_links.md`; URL query strings (`?usp=`, `ouid`) stripped. Data field: `links: [[label, kind, url]]` on `CREATIVE` entries (`creativeLinks()` in js/app.js). Sections 01 and 07 have no Drive files yet.
+- `content.md` CREATIVE entries carry matching `- link: label | kind | url` lines.
+
+### Changed
+- Creative rows drop the placeholder `media-strip`; `.creative` / `.creative__body` use `minmax(0, 1fr)` + `min-width: 0` so long link labels no longer overflow on phones (fixes the pre-existing 560px media-strip overflow).
+
 ## [1.6.0] - 2026-12-24
 
 ### Added

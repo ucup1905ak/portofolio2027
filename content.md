@@ -562,22 +562,93 @@ Rules: `- key: value` lines; repeat a key for several bullets.
 ### creative/02-audio-engineering
 - title: Audio engineering
 - description: Digital consoles, monitoring, routing and live sound for weekly services, conferences and special productions.
+- link: TARI DAYAK AUDIO | Audio | https://drive.google.com/file/d/1bmsyv_M-ZqcuJeeQXhblwlsN9hLl9txm/view
+- link: Electric Sound Effects Collection By Techno Mania | Audio | https://drive.google.com/file/d/1AXquwTUZ_QTK2-PaL3nhCEbFG8-nm-YS/view
 
 ### creative/03-video-production
 - title: Video production
 - description: Produced and directed live and recorded video: livestream broadcasts and post-production media.
+- link: VIDEO PROFILE (folder) | Folder | https://drive.google.com/drive/folders/1c5_dIGoV5jtRYEIwgznd1idXE4J8FFTK
+- link: VIDEO PROFILE (script) | Doc | https://docs.google.com/document/d/121aJMG2R4wAUq_CzxMCnc8HpwBhb4R50igFxowPgWA4/edit
+- link: video profle | Text | https://drive.google.com/file/d/16o1xaEL4xIzXSJwlxdFhcneNlg8WXdgn/view
+- link: cred | Text | https://drive.google.com/file/d/1JcL3wRnDP8PHZsr9VOoXUzUVW09uNC_X/view
+- link: Arsip Video HIMAFOLKS | Shortcut | https://drive.google.com/file/d/1QhwBGBnt-AWw3NDdi00cMYM-pY6QMmWm/view
+- link: FOOTAGE | Folder | https://drive.google.com/drive/folders/1nSr_Ekvvy-oPECjGz5Wx7-zG8Hg0EMj5
+- link: Video Oprec Hima | Folder | https://drive.google.com/drive/folders/1ofszWPSzlDzUT36AF75KWzMDz-MRTwVO
+- link: TEASER | Folder | https://drive.google.com/drive/folders/1HysOPJy1xohlo27vatWf0wjc_kJqAA-k
+- link: Video DKS - Module 2 Operating System Security | Video | https://drive.google.com/file/d/1Q1xAN0IH0Av_UIlpkIWFENfiJNA9BmCj/view
+- link: Kelompok 2 - Tugas Video DKS | PDF | https://drive.google.com/file/d/1q3RPhf71snwgqGX0Eykc7Ue3g2wpELNl/view
+- link: EZ-Wallet_(Portait) | Video | https://drive.google.com/file/d/1kH-j2Xr5WzCSerCCk97ophxSiWDL_dlt/view
+- link: Video Kebersamaan | Video | https://drive.google.com/file/d/1jQ-2b97qZyUwsv8uENd7gTR7fEEUeifU/view
+- link: LOMBA VIDEO KEPOLISIAN | Video | https://drive.google.com/file/d/1gf6zE7ZzNQia7JPMoXAkga0NmcAkt9P7/view
+- link: Slide Angkatan (Transisi Ibadah - Acara) | Video | https://drive.google.com/file/d/16znqVk9Jbpc9AN4aj4f3cXGX2qIe9cdy/view
 
 ### creative/04-photography
 - title: Photography
 - description: Event, people and production photography.
+- link: DOKUMENTASI EVTETA 2026 | Folder | https://drive.google.com/drive/folders/1KRx8HuAHP7MPJTaFTaAMhPqJzS6-ab5p
+- link: FOTO KAMPUS DLL | Folder | https://drive.google.com/drive/folders/1WhTFI5lMWahlKeaSYYThmYKjy2lzo_zT
+- link: NXU Culture Festival 26 | Folder | https://drive.google.com/drive/folders/1MKOIB8mlIVGq5k9lSqFtzotONm2WPgzt
+- link: 15-12-2026 | Folder | https://drive.google.com/drive/folders/1WHIz4LgG7fmzX4OaQd0vQBDtpKqQJI1z
+- link: 15-12-2026 | ESA UNGGUL | Folder | https://drive.google.com/drive/folders/14tNO9Yk9QVm58Y17mkIlPJz52oMIn3Zc
+- link: FARELINO | Folder | https://drive.google.com/drive/folders/1VWBJ84J3VoZ5GfiAPL7ecVJOUIX5hI6u
+- link: Dokumentasi Pengabdian Sorowajan 2026 | Folder | https://drive.google.com/drive/folders/1Bq5YFMMzeXx0n020G18kAv4k0cfyZx7F
+- link: FOTO SERTIJAB | Folder | https://drive.google.com/drive/folders/1BzkGz7_uzpWHI72YsQn7BiKUgn3edwUb
+- link: FOTO KEPENGURUSAN | Folder | https://drive.google.com/drive/folders/1eOp5rT9gSjAZxCNCBBPg5STmTreofJHS
+- link: FOTO PANITIA | Folder | https://drive.google.com/drive/folders/11v0iHA0vNb6WmHKuZngmAH86ovsv9Q6P
+- link: FOTO INDIVIDU | Folder | https://drive.google.com/drive/folders/1WcZTRa1QXK_KpXufMongswYHyfEcLKXc
+- link: FOTO (`WORKSHOP > DOKUMENTASI`) | Folder | https://drive.google.com/drive/folders/1Z1I6yM6HoXKDkM56df_468yEc1NjTG0x
+- link: foto nikon | Folder | https://drive.google.com/drive/folders/1l0Wc2tSG0-avxtXgFIQsbY68hM8W9XXR
+- link: foto | Folder | https://drive.google.com/drive/folders/1DBmnBpSYnifbIc9dW-T8Cw6KttFanuKL
+- link: Dokumentasi (Foto) | Shortcut | https://drive.google.com/file/d/1gjHfz02pi20Iv6nE9ZI5ZfsHCAYSyeaH/view
+- link: Dokumentasi Mental Health | Image | https://drive.google.com/file/d/1fJmvbkrg6R-PdFev2nIwJBnnCOwV4dQk/view
+- link: Dokumentasi Mental Health 2 | Image | https://drive.google.com/file/d/1fMjLk_HMfaX5lh4yN8-dShnnqgUy3VPB/view
+- link: Dokumentasi 3 | Image | https://drive.google.com/file/d/1qdKzRAa4cqCBdOjcbrqCcROFSzvA8JDK/view
+- link: PHOTO-2025-05-24-14-20-53 | Image | https://drive.google.com/file/d/13ROBrVTMflo8gMZKHb1E28SSQO6wSrK3/view
+- link: Farelino_Foto FTI Art | Image | https://drive.google.com/file/d/1hBvNk7wW8-TzFIYbUuYSGCYLD9AVe2Kl/view
+- link: sewa kamera MULDOK | Receipt | https://drive.google.com/file/d/1Xh1nZReGhu1OR0lV3z_MWkcTlfN_tbRg/view
+- link: [ Muldok_Sewa Kamera ] | Camera + Stabilizer Receipt | https://drive.google.com/file/d/1vJludVQDR2HacVxL8Kw70iPuDUHrhZ1T/view
 
 ### creative/05-graphic-design
 - title: Graphic design
 - description: Branding, posters, banners, presentations and social media for campus and church.
+- link: POSTER 16:9 SPARKFEST#14 | Folder | https://drive.google.com/drive/folders/1IqlSINDsXlljBvTeRrU0EVYnsDH3t9ua
+- link: POSTER ACARA IWEEK | Folder | https://drive.google.com/drive/folders/13pR4EN8u_djwE0DaR7FU6X9K1zD-LShP
+- link: POSTER_A3 | Folder | https://drive.google.com/drive/folders/18FxQhQhvDp7tftqBExH4i61F5W8QpqZV
+- link: Banner | Folder | https://drive.google.com/drive/folders/1JlqdR3HLS27dACayPhcaakYccULLrYE_
+- link: DESIGN IFEST 13 | Folder | https://drive.google.com/drive/folders/1_ZAgmpfYZ5s4LdFpwIFtgQeewdOeLUHD
+- link: Poster MUC IFEST#13 | Image | https://drive.google.com/file/d/1hf5fW2mh0QAXsU0YTFtACdlwgcTIsODU/view
+- link: POSTER WDC 2025 | Image | https://drive.google.com/file/d/1Ow_Oqb_fn3N8VUp-MM5IVt_I2MoEIOAJ/view
+- link: Poster CTF 2025 | Image | https://drive.google.com/file/d/1AMhAqOLy782Rx9UX5Pw85t0AeF7-p2fa/view
+- link: Banner Prototype Tanggal-01 | Image | https://drive.google.com/file/d/1Eq8Mkl1JacmZy_cpz0mxZDIHi9f4a9mm/view
+- link: Desain Sertifikat Pengabdian KS 2 | PDF | https://drive.google.com/file/d/10yXLR9NTkXHDaxfFyyNxcOx6iRjvP8kE/view
+- link: Frame Video Kreatif PKKMB 2024 | Image | https://drive.google.com/file/d/1Br441oxShi1wyP_QpGr0C4YJYefdMG55/view
+- link: Polosan Template (`Kominfo`) | Folder | https://drive.google.com/drive/folders/1EYZ2SB2rDoEG6QSGmlj5wmmeAVnSf8ac
+- link: Live report | Image | https://drive.google.com/file/d/10_tTn0dSD7Esv5JsrrDzO9JAjpeABgs8/view
+- link: News Update | Image | https://drive.google.com/file/d/1xAi7qSpasZgW2HKPQYJJ7XwZncqadi2M/view
+- link: Photo report | Image | https://drive.google.com/file/d/1Pdhy8d66H8KgrSgYzbY5NCVir3_E8_xN/view
+- link: Template Story / Live Report | Folder | https://drive.google.com/drive/folders/1ubSHfgPCJZscHvl9FFJCN-zOEkZN-gAj
+- link: Jadwal Upload | Folder | https://drive.google.com/drive/folders/1DmFAKCKISuubt6BDdQIrIrtHmcc1j0xZ
 
 ### creative/06-visual-identities
 - title: Visual identities
 - description: IFEST #14 visual identity and association branding.
+- link: IFEST #14 (Main committee folder) | Folder | https://drive.google.com/drive/folders/1jHe1tyA6wDHARji7d0pQslKqcAOuIcR_
+- link: IFEST #14 (Muldok/Design folder) | Folder | https://drive.google.com/drive/folders/1gBxdQXrY5YfoapCGuuIiPB9W2aRfmbna
+- link: LOGO (`IFEST #14`) | Folder | https://drive.google.com/drive/folders/1qLJqUrWSscNQP7qOrYjo8fxKXZ-ceqEz
+- link: IFEST x4 | Logo | https://drive.google.com/file/d/18ILRIgA9LYGQAY2-xLYv8f5dslVIWmjn/view
+- link: logo MUC | Logo | https://drive.google.com/file/d/1H_1s1UUvaPvblf0ztR9mhIQ1CZsT7_mi/view
+- link: LOGO WDC | Logo | https://drive.google.com/file/d/1PP1zefbd0s-kCcU-2HZGvwDky3JtIVZB/view
+- link: LOGO HIMAFORKA@4x.png (`IFEST #14`) | Logo | https://drive.google.com/file/d/1Nhdfyrrv2DLVtOlH27D0Fql6R6Hh4ag_/view
+- link: Logo UAJY | Logo | https://drive.google.com/file/d/1NmLdxkIsOaKFLXWqA8St6u40dZODUJHI/view
+- link: 1_MULDOK_20260224 | Doc | https://drive.google.com/file/d/137Anpl7onsHBMbz-qxP2-Uv_7LpaPdPr/view
+- link: PANITIA IFEST #14 | Sheet | https://docs.google.com/spreadsheets/d/1TzUHyiQ3omPFnKCIDSW2iIFNZ_lHO9dMBijPT0FUUSU/edit
+- link: TO DO LIST BESAR PANITIA IFEST 14 | Sheet | https://docs.google.com/spreadsheets/d/1bBvPnwkkrHK-IWrmubC_SRr0OK14rlKymto4Xb4ooOs/edit
+- link: Proposal Kegiatan IFEST #14 | PDF | https://drive.google.com/file/d/10oy2hKznXOKMimdD7gqR9F4ye1UadfYC/view
+- link: PROPOSAL KEGIATAN IFEST FIKSSS-SIGNED (1) | PDF | https://drive.google.com/file/d/1phCZ4TC_5Y7eidVUWHDVyXznWEUy1pqn/view
+- link: PA - MULDOK - 26 NOVEMBER | Doc | https://docs.google.com/document/d/1fuwMLUpyRduZLhb0LMXyCvv3gagaYQTVglQLSMtw5VM/edit
+- link: LOGO HIMAFORKA@4x.png (`HIMAFORKA`) | Logo | https://drive.google.com/file/d/1Vl1m1lmt6lKDVZX1hD26UQBBirDVawhA/view
+- link: LOGO (shared university folder) | Folder | https://drive.google.com/drive/folders/1sp3jPvDnpuOgW-VEY5twgVvLUdYjXZVF
 
 ### creative/07-church-production
 - title: Church production projects
@@ -586,3 +657,10 @@ Rules: `- key: value` lines; repeat a key for several bullets.
 ### creative/08-multimedia-infrastructure
 - title: Multimedia infrastructure
 - description: System design, technology evaluation, standards, workflows and documentation.
+- link: Ketentuan Feeds (`Kominfo`) | Folder | https://drive.google.com/drive/folders/1Tlck-EIS__4qrXf2OKHdqXNDvHKRZGvb
+- link: ketentuan feeds | Text | https://drive.google.com/file/d/17kTE43b_HFM0tszWjb5KpTleoo0L5nb8/view
+- link: SOP (`Himaforka 25/26 > PH`) | Folder | https://drive.google.com/drive/folders/1T4z6FUz4JDPDaLunLCL-KFpVn20iwNpW
+- link: SOP PENGAJUAN SERTIFIKAT | PDF | https://drive.google.com/file/d/1xxD1qqqEkQt10vxcxcEDK02Y1Ams7-z8/view
+- link: SOP PROPOSAL | PDF | https://drive.google.com/file/d/1Kdif4eIUk34vbEDTNylCSIMoprhAhF5d/view
+- link: SOP Peminjaman Ruangan | PDF | https://drive.google.com/file/d/1eZ5X128jICirf_-TLytT3_2rDE1xujU8/view
+- link: SOP LPJ | PDF | https://drive.google.com/file/d/15RR8J9Kp8-UuZMhvRBQSsHovLXDie2tr/view

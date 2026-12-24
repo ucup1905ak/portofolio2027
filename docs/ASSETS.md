@@ -4,9 +4,9 @@ Two kinds of assets:
 
 1. **Icons** — picture-based icons (SVG) instead of emoji. All in `assets/icons/`.
 2. **Media slots** — the image placeholders the page builder renders
-   (`media-slot` boxes in js/app.js): 9 project screenshots, 5 academia images,
-   24 creative slots (8 sections × 3). Where a slot has a real image, it is in
-   `assets/media/`.
+   (`media-slot` boxes in js/app.js): 10 project screenshots, 5 academia images.
+   Where a slot has a real image, it is in `assets/media/`. Creative sections
+   list live Google Drive links instead (see §2).
 
 ## 1. Icons — `assets/icons/` (34 files, all pulled)
 
@@ -102,13 +102,19 @@ Expected filename pattern (one per slug):
 `academia-weex-pos.png` (I-WEEK #6 award/certificate),
 `academia-pnc.png` (PNC award/certificate).
 
-### Creative media (8 sections × 3 slots = 24) — all missing
+### Creative media — live Google Drive links
 
-`creative-01-1.png` … `creative-01-3.png` (live production systems) ·
-`creative-02-1..3` (audio engineering) · `creative-03-1..3` (video production) ·
-`creative-04-1..3` (photography) · `creative-05-1..3` (graphic design) ·
-`creative-06-1..3` (visual identities) · `creative-07-1..3` (church production) ·
-`creative-08-1..3` (multimedia infrastructure).
+Creative sections no longer use image slots: each entry in `data/content.json`
+`CREATIVE` carries `links: [[label, kind, url], …]`, rendered as a link list
+(`creativeLinks()` in js/app.js). Source list:
+`docs/creative_multimedia_portfolio_links.md` (URLs stripped of `?usp=`/`ouid`).
+78 links wired: 02 audio (2), 03 video (14), 04 photography (22),
+05 graphic design (17), 06 visual identities (16), 08 infrastructure (7).
+Sections 01 (live production) and 07 (church) have no Drive files yet.
+
+Before publishing: several of those folders are `Anyone with link (Writer)` —
+switch them to Viewer or copy exports into the read-only `Portofolio 2027`
+folder (empty at import time).
 
 ## 3. Already in `assets/` (site-wide)
 

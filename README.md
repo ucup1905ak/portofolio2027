@@ -21,7 +21,7 @@ A static portfolio (23 pages) served from GitHub Pages. Every route is a small H
 - **Projects** — 10 project cards + 10 detail pages (Experience Documentation blocks)
 - **Experience** — professional and leadership timelines
 - **Academia** — awards, horizontal academic timeline, story, certifications + 5 detail pages
-- **Creative** — 8 subsection cards with media placeholders
+- **Creative** — 8 subsection rows, each listing its Google Drive asset links (`links` in `data/content.json`)
 - **Blog** — static posts listed in `data/posts.json` (`blog/<slug>.html` shells)
 
 ## Commands
