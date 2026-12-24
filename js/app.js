@@ -30,7 +30,8 @@
 //   D["CREATIVE"]        {"creative/<nn-name>": entry}
 //   D["ORDER"]           {"projects": [...], "academia": [...]}  display order
 //   entry = { meta: {field: [value]}, blocks: {name: [[field, value]]}, items: [[field, value]] }
-//   creative entries also carry links: [[label, kind, url]] (Google Drive assets)
+//   creative entries also carry links: [[label, kind, url, embed]]
+//   (Google Drive assets; embed = "" | "image" | "video")
 //   posts (data/posts.json) = [{slug, title, date, summary, body}]
 
 import { initMotion } from "./motion.js";
@@ -550,11 +551,39 @@ function buildAcademiaDetail(D, slug) {
 `;
 }
 
-// creativeLinks(links) — [[label, kind, url]] -> <ul class="creative__links">
-// of external Google Drive links. "" when the section has no links.
+// driveId(url) — the file id inside a drive.google.com/file/d/<id>/… link.
+const driveId = (url) => (String(url).match(/\/file\/d\/([A-Za-z0-9_-]+)/) || [])[1];
+
+// creativeMedia(links) — embedded thumbnails for one creative section.
+// embed (4th link field): "image" = Drive thumbnail inside a link to the file,
+// "video" = same thumbnail as a poster card that opens the video on Drive
+// (Drive's /preview iframe renders blank, so videos link out instead).
+// Embedded items are skipped by creativeLinks(). "" when none.
+function creativeMedia(links) {
+  const items = [];
+  for (const [label, , url, embed] of links || []) {
+    const id = embed && driveId(url);
+    if (!id) continue;
+    const href = plain(url);
+    const cap = esc(label);
+    const src = `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+    items.push(
+      `<figure class="creative__media-item">` +
+      `<a href="${href}" target="_blank" rel="noopener"><img src="${src}" alt="${cap}" loading="lazy">` +
+      (embed === "video" ? `<span class="creative__play" aria-hidden="true">▶</span>` : "") + `</a>` +
+      `<figcaption>${cap}${embed === "video" ? " · watch on Drive" : ""}</figcaption></figure>`
+    );
+  }
+  return items.length ? `<div class="creative__media">${items.join("")}</div>` : "";
+}
+
+// creativeLinks(links) — [[label, kind, url, embed]] -> <ul class="creative__links">
+// of external Google Drive links. Links with an embed flag are left out (they
+// render as media instead). "" when nothing is left.
 function creativeLinks(links) {
-  if (!links || !links.length) return "";
-  const rows = links.map(
+  const rest = (links || []).filter((l) => !l[3]);
+  if (!rest.length) return "";
+  const rows = rest.map(
     ([label, kind, url]) =>
       `<li><a href="${plain(url)}" target="_blank" rel="noopener">${esc(label)}` +
       `${kind ? ` <span class="creative__kind">${esc(kind)}</span>` : ""}</a></li>`
@@ -579,6 +608,7 @@ function buildCreative(D) {
       '<div class="creative__body">' +
       `<h3>${plain(first(meta, "title"))}</h3>` +
       `<p>${plain(first(meta, "description"))}</p>` +
+      creativeMedia(entry.links) +
       creativeLinks(entry.links) +
       "</div></article>";
   }
@@ -588,7 +618,7 @@ function buildCreative(D) {
     <div class="eyebrow">Creative &amp; Multimedia</div>
     <h1>Production, sound, image</h1>
     <p class="lead">${plain(first((copy.creative || {}).meta || {}, "Intro"))}</p>
-    <p class="note">Every item opens a source file or folder in Google Drive.</p>
+    <p class="note">Image thumbnails and video posters load inline; click any item to open it in Google Drive.</p>
   </div>
 </section>
 

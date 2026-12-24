@@ -112,6 +112,13 @@ Creative sections no longer use image slots: each entry in `data/content.json`
 05 graphic design (17), 06 visual identities (16), 08 infrastructure (7).
 Sections 01 (live production) and 07 (church) have no Drive files yet.
 
+Inline embeds (4th link field `embed`): 12 image/logo thumbnails (`image`) + 5
+video poster cards (`video`, thumbnail + play overlay linking to Drive).
+Not embeddable: Drive `/preview` iframes render blank, `uc?export=view` is
+ORB-blocked in browsers, so 2 audio files stay links; 6 files are not
+link-shared (5 photos + 1 logo — sign-in page, need Viewer sharing); Banner
+Prototype has no thumbnail.
+
 Before publishing: several of those folders are `Anyone with link (Writer)` —
 switch them to Viewer or copy exports into the read-only `Portofolio 2027`
 folder (empty at import time).

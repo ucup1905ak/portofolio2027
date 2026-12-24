@@ -2,6 +2,17 @@
 
 Keep a Changelog format, SemVer.
 
+## [1.7.1] - 2026-12-24
+
+### Added
+- Inline media on the Creative page: 12 public image/logo thumbnails (`drive.google.com/thumbnail?id=…&sz=w1200`, loaded and verified in Chromium) and 5 video poster cards (thumbnail + play overlay, link opens the file on Drive). Data: 4th link field `embed` = `image` | `video`; `creativeMedia()` in js/app.js.
+
+### Known limits
+- Videos could not be embedded as players: Drive `/preview` iframes render blank here and `uc?export=view` is ORB-blocked in browsers, so videos are poster cards that link out.
+- Audio (2 mp3) is not embedded for the same reason — `uc?export=view` will not play in an `<audio>` tag; left as links.
+- 6 files (5 photography JPGs + 1 HIMAFORKA logo) are not link-shared — thumbnail/uc return a Google sign-in page — so they stay as plain links and visitors will hit sign-in; owners need `Anyone with link (Viewer)`.
+- Banner Prototype Tanggal-01 has no Drive thumbnail and its `uc` view is ORB-blocked — left as a link.
+
 ## [1.7.0] - 2026-12-24
 
 ### Added
