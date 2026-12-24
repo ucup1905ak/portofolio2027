@@ -71,5 +71,6 @@ portofolio2027/
 ## Docs
 
 - [docs/PLANNING.md](docs/PLANNING.md) — what is done, what is open
+- [docs/ASSETS.md](docs/ASSETS.md) — icons + media slots: what the site needs, what is pulled, what is still missing
 - [CHANGELOG.md](CHANGELOG.md) — versions
 - Parent project docs: `../PRD.md`, `../SITEMAP.md`, `../WIREFRAME.md` (design reference superseded by this build)
