@@ -1,0 +1,59 @@
+/* tokens.css — design tokens (CSS custom properties only, no rules).
+   Depends on: nothing. Used by: base, layout, components, pages, animations. */
+
+:root {
+  /* colour */
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #6b6b6b;
+  --line: #e4e4e4;
+  --line-strong: #cfcfcf;
+  --wash: #f6f6f4;
+  --nav-bg: rgba(255, 255, 255, 0.94);
+
+  /* type */
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 16px;
+  --fs-lg: 17px;
+  --fs-xl: 19px;
+  --fs-2xl: 20px;
+  --fs-3xl: 22px;
+  --fs-4xl: 24px;
+  --fs-5xl: 32px;
+  --lh: 1.6;
+
+  /* space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 28px;
+  --s-8: 36px;
+  --s-9: 56px;
+
+  /* layout */
+  --max: 1120px;
+  --gutter: 24px;
+  --nav-h: 60px;
+
+  /* radii */
+  --r-1: 6px;
+  --r-2: 8px;
+  --r-3: 10px;
+  --r-pill: 999px;
+
+  /* motion */
+  --t-fast: 0.15s;
+  --t-reveal: 0.6s;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* layers */
+  --z-nav: 20;
+}

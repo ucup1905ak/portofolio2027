@@ -2,6 +2,8 @@
 // build.py from content.md and posts/*.md) and renders the page named by
 // <main id="app" data-page="..."> into it.
 
+import { initMotion } from "./motion.js";
+
 const app = document.getElementById("app");
 const ROOT = app.dataset.root || "";
 const PAGE = app.dataset.page || "";
@@ -562,6 +564,7 @@ async function boot() {
     else if (PAGE === "blog") html = buildBlogIndex(posts);
     else if (PAGE.startsWith("post:")) html = buildBlogPost(posts, PAGE.slice(5));
     app.innerHTML = html;
+    initMotion();
   } catch (err) {
     app.innerHTML = `<p class="note">Failed to load content: ${plain(err.message)}</p>`;
   }

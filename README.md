@@ -32,6 +32,12 @@ A static portfolio (22 pages) served from GitHub Pages. `build.py` turns one Mar
 | `python build.py` | Parse `content.md` and `posts/*.md` -> `data/*.json`, and rewrite the HTML shells |
 | `python -m http.server 8791` | Preview locally at http://127.0.0.1:8791 (the fetch of `data/*.json` needs http, not `file://`) |
 
+## Styles
+
+- `css/style.css` is the entry point: it only `@import`s the modules — the dependency map (what each file needs, and the cascade order) is at the top of that file.
+- Every rule uses the variables in `css/tokens.css` (`--ink`, `--line`, `--s-6`, `--r-3`, `--t-fast`, …).
+- JS-side styling lives in `js/motion.js`: it sets state only — `.reveal` → `.is-in` on scroll (IntersectionObserver), `.is-hover` + `--mx/--my` on pointer move, `--scroll` on `:root` for the reading progress line under the nav. The transitions are in `css/animations.css`; with `prefers-reduced-motion` the reveal is skipped.
+
 ## Working on content
 
 - Page copy, project detail blocks, experience entries and academia details live in **`content.md`**.
@@ -47,8 +53,15 @@ portofolio2027/
 +-- content.md        all site copy (source of truth)
 +-- posts/            blog posts (Markdown)
 +-- data/             content.json, posts.json (generated)
-+-- css/style.css     the whole stylesheet
++-- css/style.css     entry: @imports the modules below (dependency map on top)
++-- css/tokens.css    CSS variables (colour, type, space, radii, motion)
++-- css/base.css      reset, typography, focus
++-- css/layout.css    wrap, section, page-head, prose grid
++-- css/components.css  nav, buttons, cards, doc blocks, timeline, blog, footer
++-- css/pages.css     home hero, Now strip
++-- css/animations.css  scroll reveal, hover spotlight, reading progress
 +-- js/app.js         client renderer: page from data-page + JSON
++-- js/motion.js      scroll/hover animation + JS-set CSS state
 +-- js/nav.js         mobile menu toggle
 +-- assets/           portrait, favicon, OG image, CV PDF
 +-- *.html            HTML shells (one per route)

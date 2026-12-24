@@ -1,0 +1,61 @@
+/* animations.css — scroll reveal, hover spotlight, reading progress.
+   Depends on: components.css, pages.css.
+   Classes/state are added by js/motion.js; without JS nothing here hides content. */
+
+/* reading-progress line under the sticky nav: --scroll is set by js/motion.js */
+.nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(var(--scroll, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-fast) ease;
+}
+.motion-ready .nav::after { opacity: 1; }
+
+/* scroll reveal — .reveal is applied by js/motion.js, .is-in when in view */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease);
+  transition-delay: calc(var(--reveal-i, 0) * 70ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* hover spotlight — pointer position sets --mx / --my (%), .is-hover toggles the glow */
+.card,
+.tcard { position: relative; overflow: hidden; }
+
+.card::after,
+.tcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(17, 17, 17, 0.06), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--t-fast) var(--ease);
+}
+.card.is-hover::after,
+.tcard.is-hover::after { opacity: 1; }
+
+.card.is-hover { transform: translateY(-3px); }
+
+/* motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .nav::after { display: none; }
+}

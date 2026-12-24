@@ -2,6 +2,15 @@
 
 Keep a Changelog format, SemVer.
 
+## [1.2.0] - 2026-12-24
+
+### Changed
+- Stylesheet split into modules: `css/style.css` is an entry point that `@import`s `tokens.css`, `base.css`, `layout.css`, `components.css`, `pages.css`, `animations.css`; dependency map at the top of `style.css`.
+- Colours, type sizes, spacing, radii and durations moved to CSS custom properties in `css/tokens.css` and used across the modules.
+
+### Added
+- `js/motion.js`: scroll reveal (IntersectionObserver), reading-progress line (`--scroll`), hover spotlight on cards (`.is-hover`, `--mx`/`--my`); transitions in `css/animations.css`, skipped under `prefers-reduced-motion`.
+
 ## [1.1.0] - 2026-12-24
 
 ### Changed
