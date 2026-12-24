@@ -32,7 +32,8 @@ from pathlib import Path    # cross-platform paths
 ROOT = Path(__file__).resolve().parent   # repo root = the folder holding build.py
 CONTENT = ROOT / "content.md"            # single Markdown file: ALL page copy
 POSTS = ROOT / "posts"                   # folder of blog posts: posts/<slug>.md
-DATA = ROOT / "data"                     # output folder: content.json, posts.json
+DATA = ROOT / "data"                     # output folder: content.json, posts.json, icons.json
+ICONS = ROOT / "assets" / "icons"        # source folder: one SVG per icon (see docs/ASSETS.md)
 
 # --- constants --------------------------------------------------------------
 SITE_URL = "https://farelino.cloud"      # absolute base for the og:image meta tag
@@ -172,6 +173,27 @@ def plain(text: str) -> str:
     return html.escape(text)
 
 
+def icon_svg(name: str) -> str:
+    """Return the inline SVG source of assets/icons/<name>.svg ("" if missing).
+
+    Used in two places: the static shell (footer links, nav menu button) and —
+    via data/icons.json — the client renderer (js/app.js). The <title> element
+    some brand icons carry is stripped so no hover tooltip appears; <span
+    class="icon"> in the HTML supplies the accessible hiding (aria-hidden).
+    """
+    f = ICONS / (name + ".svg")
+    if not f.exists():
+        return ""
+    return re.sub(r"<title>.*?</title>", "", f.read_text(encoding="utf-8"))
+
+
+def icon(name: str) -> str:
+    """<span class="icon"> wrapper around icon_svg() — same markup js/app.js's
+    icon() produces, so css/components.css sizes it to 1em / currentColor."""
+    svg = icon_svg(name)
+    return f'<span class="icon" aria-hidden="true">{svg}</span>' if svg else ""
+
+
 # ===========================================================================
 # PAGE SHELL — the HTML every route shares
 # ===========================================================================
@@ -230,7 +252,7 @@ def shell(*, page_id: str, path: str, title: str, description: str, active: str)
   <div class="wrap nav__inner">
     <a class="nav__brand" href="{p}index.html">Farelino Alexander Kim</a>
     <!-- nav__toggle: shown under 820px by CSS; js/nav.js flips nav__links.is-open -->
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">menu</button>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">{icon("menu")}menu</button>
     <nav id="nav-links" class="nav__links" aria-label="Main">{nav_links}</nav>
   </div>
 </header>
@@ -240,10 +262,11 @@ def shell(*, page_id: str, path: str, title: str, description: str, active: str)
 <footer class="footer">
   <div class="wrap footer__inner">
     <div class="footer__links">
-      <a href="mailto:alexanderkimf@gmail.com">Email</a>
-      <a href="https://linkedin.com/in/farelinoalexander">LinkedIn</a>
-      <a href="https://github.com/ucup1905ak">GitHub</a>
-      <a href="{p}assets/Farelino_Alexander_Kim_CV.pdf">CV (PDF)</a>
+      <a href="mailto:alexanderkimf@gmail.com">{icon("mail")}Email</a>
+      <a href="https://linkedin.com/in/farelinoalexander">{icon("linkedin")}LinkedIn</a>
+      <a href="https://github.com/ucup1905ak">{icon("github")}GitHub</a>
+      <a href="https://www.instagram.com/farelino_alexander/">{icon("instagram")}Instagram</a>
+      <a href="{p}assets/Farelino_Alexander_Kim_CV.pdf">{icon("file-text")}CV (PDF)</a>
     </div>
     <p class="footer__line">Farelino Alexander Kim · Nanjing · 2026</p>
   </div>
@@ -333,6 +356,12 @@ def main() -> int:
     posts = load_posts()
     (DATA / "posts.json").write_text(
         json.dumps(posts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
+
+    # --- 1b. the icon SVGs the client renderer inlines (assets/icons/*.svg) ---
+    icons = {f.stem: icon_svg(f.stem) for f in sorted(ICONS.glob("*.svg"))}
+    (DATA / "icons.json").write_text(
+        json.dumps(icons, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
     )
 
     # --- 2. the 22 HTML shells ----------------------------------------------

@@ -39,6 +39,34 @@ const app = document.getElementById("app");      // the <main id="app"> to fill
 const ROOT = app.dataset.root || "";              // "" at the root, "../" one folder down
 const PAGE = app.dataset.page || "";              // which page builder to run (see table above)
 
+// ICONS = data/icons.json: {name: "<svg …>"} — build.py writes it from
+// assets/icons/*.svg. Filled by boot() before any builder runs.
+let ICONS = {};
+
+// icon(name, cls="") — inline one SVG icon. Wrapped in <span class="icon">
+// (css: 1em square, currentColor, so it inherits the text colour/size).
+// Unknown name -> "" (nothing is rendered).
+function icon(name, cls = "") {
+  const svg = ICONS[name];
+  return svg ? `<span class="icon${cls ? " " + cls : ""}" aria-hidden="true">${svg}</span>` : "";
+}
+
+// Icon maps (which icon belongs to which page item). Names must exist in
+// assets/icons/. See docs/ASSETS.md for the full icon list.
+const PROJECT_ICONS = {
+  neko: "cat", cordis: "brain", health: "heart-pulse", money: "wallet",
+  todo: "list-checks", wordle: "puzzle", topic: "messages-square",
+  magernomore: "kanban", pawhaven: "paw-print",
+};
+const ACADEMIA_ICONS = {
+  smak: "graduation-cap", uajy: "graduation-cap", nxzu: "graduation-cap",
+  "weex-pos": "award", pnc: "trophy",
+};
+const CREATIVE_ICONS = {
+  "01": "radio-tower", "02": "audio-lines", "03": "video", "04": "camera",
+  "05": "pen-tool", "06": "palette", "07": "church", "08": "server",
+};
+
 // --- tiny helpers ------------------------------------------------------------
 
 // esc(s) — escape text for HTML elements: & < > become entities, null -> "".
@@ -151,12 +179,12 @@ function buildHome(D) {
       "</div>";
   }
   const cards = [
-    ["projects/neko.html", projects["project/neko"], ""],
-    ["projects/health.html", projects["project/health"], ""],
-    ["academia/weex-pos.html", acad["academia/weex-pos"], first(acad["academia/weex-pos"].meta, "badge")],
+    ["projects/neko.html", projects["project/neko"], "", "cat"],
+    ["projects/health.html", projects["project/health"], "", "heart-pulse"],
+    ["academia/weex-pos.html", acad["academia/weex-pos"], first(acad["academia/weex-pos"].meta, "badge"), "award"],
   ];
   let featured = "";
-  for (const [href, entry, badge] of cards) {
+  for (const [href, entry, badge, iconName] of cards) {
     const meta = entry.meta;
     const title = first(meta, "title");
     const summary = first(meta, "summary") || first(meta, "one-liner");
@@ -165,6 +193,7 @@ function buildHome(D) {
       : badge ? `<div class="chips">${chip(badge, "chip--status")}</div>` : "";
     featured +=
       `<a class="card" href="${href}">${top}` +
+      icon(iconName, "card__icon") +
       `<h3 class="card__title">${plain(title)}</h3>` +
       `<p class="card__summary">${plain(summary)}</p>` +
       '<span class="card__more">View →</span></a>';
@@ -185,9 +214,9 @@ function buildHome(D) {
       <p class="hero__tagline">${plain(first(G, "Tagline"))}</p>
       <p class="hero__intro">${plain(first(G, "Intro"))}</p>
       <div class="buttons">
-        <a class="btn btn--primary" href="${ROOT}projects.html">Projects</a>
-        <a class="btn" href="${ROOT}academia.html">Academia</a>
-        <a class="btn" href="mailto:${plain(first(G, "Email"))}">Email</a>
+        <a class="btn btn--primary" href="${ROOT}projects.html">${icon("layers")}Projects</a>
+        <a class="btn" href="${ROOT}academia.html">${icon("graduation-cap")}Academia</a>
+        <a class="btn" href="mailto:${plain(first(G, "Email"))}">${icon("mail")}Email</a>
       </div>
     </div>
   </div>
@@ -290,6 +319,7 @@ function buildProjects(D) {
     const meta = projects["project/" + slug].meta;
     cards +=
       `<a class="card" href="projects/${slug}.html">${chipsFor(meta)}` +
+      icon(PROJECT_ICONS[slug], "card__icon") +
       `<h3 class="card__title">${plain(first(meta, "title"))}</h3>` +
       `<p class="card__summary">${plain(first(meta, "summary"))}</p>` +
       '<span class="card__more">Read more →</span></a>';
@@ -297,7 +327,7 @@ function buildProjects(D) {
   return `
 <section class="page-head">
   <div class="wrap">
-    <div class="eyebrow">Projects</div>
+    <div class="eyebrow">${icon("layers")}Projects</div>
     <h1>Things I build and ship</h1>
     <p class="lead">Nine projects, from a running autonomous agent to coursework. Each opens with what it does, how it was built and what came out of it.</p>
   </div>
@@ -339,6 +369,7 @@ function buildProjectDetail(D, slug) {
   <div class="wrap">
     <a class="back" href="${ROOT}projects.html">← Projects</a>
     ${chipsFor(meta)}
+    <div class="detail-icon">${icon(PROJECT_ICONS[slug], "icon--lg")}</div>
     <h1>${plain(first(meta, "title"))}</h1>
     <p class="lead">${plain(first(meta, "summary"))}</p>
     ${linkHtml}
@@ -378,8 +409,9 @@ function buildExperience(D) {
       `${ul}</div></article>`;
   }
   let sections = "";
+  const groupIcons = { Professional: "briefcase", Leadership: "users" };
   for (const name of ["Professional", "Leadership"]) {
-    sections += `<section class="section"><div class="wrap"><div class="eyebrow">${name}</div><div class="timeline">${groups[name]}</div></div></section>`;
+    sections += `<section class="section"><div class="wrap"><div class="eyebrow">${icon(groupIcons[name])}${name}</div><div class="timeline">${groups[name]}</div></div></section>`;
   }
   return `
 <section class="page-head">
@@ -407,6 +439,7 @@ function buildAcademia(D) {
     awards +=
       `<a class="card card--award" href="academia/${slug}.html">` +
       `<div class="chips">${chip(first(meta, "badge"), "chip--status")}</div>` +
+      icon(ACADEMIA_ICONS[slug], "card__icon") +
       `<h3 class="card__title">${plain(first(meta, "title"))}</h3>` +
       `<p class="card__summary">${plain(first(meta, "one-liner"))}</p>` +
       `<span class="card__more">${plain(first(meta, "dates"))} · Read more →</span></a>`;
@@ -424,6 +457,7 @@ function buildAcademia(D) {
     const meta = acad["academia/" + slug].meta;
     nodes +=
       `<a class="tcard" href="academia/${slug}.html">` +
+      icon(ACADEMIA_ICONS[slug], "card__icon") +
       `<div class="tcard__date">${plain(first(meta, "dates"))}</div>` +
       `<div class="tcard__inst">${plain(first(meta, "title"))}</div>` +
       `<div class="tcard__qual">${plain(first(meta, "one-liner"))}</div>` +
@@ -435,7 +469,7 @@ function buildAcademia(D) {
   return `
 <section class="page-head">
   <div class="wrap">
-    <div class="eyebrow">Academia</div>
+    <div class="eyebrow">${icon("graduation-cap")}Academia</div>
     <h1>Awards, schools and certificates</h1>
     <p class="lead">Competition results, the academic record from Tasikmalaya to Nanjing, and the courses behind it.</p>
   </div>
@@ -490,6 +524,7 @@ function buildAcademiaDetail(D, slug) {
   <div class="wrap">
     <a class="back" href="${ROOT}academia.html">← Academia</a>
     <div class="chips"><span class="chip chip--status">${plain(first(meta, "dates"))}</span>${badge ? chip(badge, "chip--status") : ""}</div>
+    <div class="detail-icon">${icon(ACADEMIA_ICONS[slug], "icon--lg")}</div>
     <h1>${plain(first(meta, "title"))}</h1>
     <p class="lead">${plain(first(meta, "one-liner"))}</p>
     ${outcome ? `<div class="outcome"><div class="eyebrow">Outcome</div><p>${inline(outcome)}</p></div>` : ""}
@@ -520,7 +555,7 @@ function buildCreative(D) {
     const slots = '<div class="media-slot media-slot--small"><span>media</span></div>'.repeat(3);
     blocks +=
       '<article class="creative">' +
-      `<div class="creative__num">${plain(num)}</div>` +
+      `<div class="creative__num">${icon(CREATIVE_ICONS[num])}${plain(num)}</div>` +
       '<div class="creative__body">' +
       `<h3>${plain(first(meta, "title"))}</h3>` +
       `<p>${plain(first(meta, "description"))}</p>` +
@@ -612,7 +647,7 @@ function buildBlogIndex(posts) {
   return `
 <section class="page-head">
   <div class="wrap">
-    <div class="eyebrow">Blog</div>
+    <div class="eyebrow">${icon("notebook-pen")}Blog</div>
     <h1>Notes</h1>
     <p class="lead">Short writing on building software, systems and the things between.</p>
   </div>
@@ -654,10 +689,13 @@ function buildBlogPost(posts, slug) {
 async function boot() {
   // D = data/content.json, posts = data/posts.json (fetched in parallel).
   try {
-    const [D, posts] = await Promise.all([
+    // icons.json = {name: svg source} built from assets/icons/ (see build.py).
+    const [D, posts, icons] = await Promise.all([
       fetch(ROOT + "data/content.json").then((r) => r.json()),
       fetch(ROOT + "data/posts.json").then((r) => r.json()),
+      fetch(ROOT + "data/icons.json").then((r) => r.json()),
     ]);
+    ICONS = icons;
     let html = "";
     if (PAGE === "home") html = buildHome(D);
     else if (PAGE === "about") html = buildAbout(D);

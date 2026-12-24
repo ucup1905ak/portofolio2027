@@ -2,6 +2,12 @@
 
 Keep a Changelog format, SemVer.
 
+## [1.3.0] - 2026-12-24
+
+### Added
+- Inline SVG icons wired through the site: footer links (mail, linkedin, github, instagram, CV), nav menu button, hero buttons, project cards + detail pages, academia award cards + school cards + detail, experience group eyebrows, creative section rows, page eyebrows.
+- `data/icons.json` — build.py copies `assets/icons/*.svg` into it; `icon(name)` in js/app.js inlines one; `.icon` rules added to css/components.css; shell footer links get icons via build.py's `icon()` helper. New footer link: Instagram.
+
 ## [1.2.1] - 2026-12-24
 
 ### Changed
