@@ -52,6 +52,7 @@ the SVG when you want it to match text.
 | `messages-square.svg` | topic — Topic Cards | Lucide `messages-square` |
 | `kanban.svg` | magernomore — MagerNoMore | Lucide `kanban` |
 | `paw-print.svg` | pawhaven — PawHaven | Lucide `paw-print` |
+| `store.svg` | iwik — Warung+ (IWIK) | Lucide `store` |
 
 ### Sections / pages
 
@@ -85,6 +86,7 @@ Expected filename pattern (one per slug):
 | `project-wordle.png` | **here** | live site screenshot (wordle.farelino.cloud, 1440×900, full page) |
 | `project-topic.png` | **here** | live site screenshot (topic.farelino.cloud) |
 | `project-cordis.png` | **here** | repo `ucup1905ak/cordis-worm` → `snapshot.png` |
+| `project-iwik.png` | **here** | PyQt6 app itself, offscreen (`generateData.py` seed → `grab()` of the dashboard) |
 | `project-health.png` | missing | live site needs GitHub sign-in (hq session) — capture while logged in |
 | `project-money.png` | missing | site returns 404 (app parked) — capture from local app |
 | `project-todo.png` | missing | site returns 502 (tunnel down) — capture from local app |

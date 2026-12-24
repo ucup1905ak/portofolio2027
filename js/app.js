@@ -54,7 +54,7 @@ function icon(name, cls = "") {
 // Icon maps (which icon belongs to which page item). Names must exist in
 // assets/icons/. See docs/ASSETS.md for the full icon list.
 const PROJECT_ICONS = {
-  neko: "cat", cordis: "brain", health: "heart-pulse", money: "wallet",
+  neko: "cat", iwik: "store", cordis: "brain", health: "heart-pulse", money: "wallet",
   todo: "list-checks", wordle: "puzzle", topic: "messages-square",
   magernomore: "kanban", pawhaven: "paw-print",
 };
@@ -329,7 +329,7 @@ function buildProjects(D) {
   <div class="wrap">
     <div class="eyebrow">${icon("layers")}Projects</div>
     <h1>Things I build and ship</h1>
-    <p class="lead">Nine projects, from a running autonomous agent to coursework. Each opens with what it does, how it was built and what came out of it.</p>
+    <p class="lead">Ten projects, from a running autonomous agent to coursework. Each opens with what it does, how it was built and what came out of it.</p>
   </div>
 </section>
 
@@ -354,7 +354,9 @@ function buildProjectDetail(D, slug) {
   const meta = entry.meta;
   const blocks = entry.blocks;
   const link = first(meta, "link");
-  const linkHtml = link ? `<a class="btn" href="${plain(link)}">Visit live site ↗</a>` : "";
+  // A GitHub link gets a "source" label; a deployed app gets "live site".
+  const linkLabel = link.includes("github.com") ? "View source on GitHub" : "Visit live site";
+  const linkHtml = link ? `<a class="btn" href="${plain(link)}">${linkLabel} ↗</a>` : "";
   let outcome = outcomeOf(entry);
   if (!outcome) {
     for (const [, v] of blocks["Results & Achievements"] || []) {

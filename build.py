@@ -56,7 +56,7 @@ NAV = [
 # Also drives the previous/next pager and the card order on projects.html.
 # Every slug MUST have a "### project/<slug>" section in content.md
 # (main() exits with an error otherwise).
-PROJECT_ORDER = ["neko", "cordis", "health", "money", "todo", "wordle", "topic", "magernomore", "pawhaven"]
+PROJECT_ORDER = ["neko", "iwik", "cordis", "health", "money", "todo", "wordle", "topic", "magernomore", "pawhaven"]
 
 # Display order of the academia detail pages (academia/<slug>.html). Same rules.
 ACADEMIA_ORDER = ["smak", "uajy", "nxzu", "weex-pos", "pnc"]
@@ -379,7 +379,7 @@ def main() -> int:
     emit("projects.html", shell(
         page_id="projects", path="projects.html",
         title="Projects — Farelino Alexander Kim",
-        description="Nine software projects: an autonomous AI agent, self-hosted tools and coursework.",
+        description="Ten software projects: an autonomous AI agent, a point-of-sale desktop app, self-hosted tools and coursework.",
         active="projects.html"))
 
     # Project detail pages (projects/<slug>.html) --------------------------

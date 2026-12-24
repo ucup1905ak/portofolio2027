@@ -2,6 +2,11 @@
 
 Keep a Changelog format, SemVer.
 
+## [1.5.0] - 2026-12-24
+
+### Added
+- Project entry #10: Warung+ (IWIK) — the I-WEEK #6 point-of-sale desktop app (Python/PyQt6/SQLite); `project-iwik.png` screenshot; new `store` icon; GitHub links now read "View source on GitHub ↗".
+
 ## [1.4.0] - 2026-12-24
 
 ### Changed

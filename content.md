@@ -116,6 +116,33 @@ Rules: `- key: value` lines; repeat a key for several bullets; lines with `[add`
 #### Supporting Evidence
 - Links: private repository and live dashboard — demo on request
 
+### project/iwik
+- title: Warung+ (IWIK)
+- summary: Offline-first point-of-sale and store-management desktop app for Indonesian micro-businesses.
+- stack: Python, PyQt6, SQLite, ReportLab, OpenPyXL
+- status: public
+- link: https://github.com/ucup1905ak/iwik
+
+#### Basic Information
+- Title / Position: Warung+ (IWIK) — Point of Sale desktop application
+- Organization / Project: I-WEEK #6 Point of Sales competition — HIMSI UAJY; Team Cukuruku
+- Location: Yogyakarta, Indonesia
+- Start and end dates: 18 April – 13 June 2026
+- Type: Competition project, team of three
+
+#### Background
+- Purpose of the role: An offline-first point-of-sale and store-management desktop app for micro-businesses (warung): role-based login, products and stock, suppliers and purchases, customers, cashier sales, receivables, reports, and PDF/CSV/XLSX export — all on a local SQLite file.
+
+#### Contributions
+- Team contribution: Python + PyQt6 desktop POS on SQLite: admin/cashier login with bcrypt-hashed PINs, 100-product catalogue with images and stock flags, supplier and purchase restocking, cashier cart with discounts and cash/QRIS payment, receivables with due dates and partial payments, report charts (profit trend, payment mix, best-selling products) with moving-average profit prediction, PDF/CSV/XLSX exports, and a demo-data generator.
+
+#### Results & Achievements
+- Outcome: 2nd place (Juara 2) — I-WEEK #6 Point of Sales, national level, 2026; certificate 619.53/SF-FTI/2026.
+- Measurable outcomes: 8-table SQLite schema; 100-product demo catalogue and 100 demo sales; report charts with profit prediction; PDF, CSV and XLSX export.
+
+#### Supporting Evidence
+- Links: https://github.com/ucup1905ak/iwik
+
 ### project/cordis
 - title: CORDIS / CORDIS Worm
 - summary: Functionalist behavioural-AGI architecture prototype and a DQN agent with a world model.
