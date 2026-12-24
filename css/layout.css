@@ -1,7 +1,12 @@
 /* layout.css — page wrappers, sections, page-head, prose grid.
    Depends on: tokens.css */
 
-.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.wrap {
+  width: 100%; max-width: var(--max); margin: 0 auto;
+  /* env() keeps text clear of the notch / rounded corners in landscape */
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
 .wrap--narrow { max-width: 760px; }
 
 .section { padding: var(--s-9) 0; }

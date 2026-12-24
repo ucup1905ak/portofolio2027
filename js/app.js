@@ -3,12 +3,12 @@
 // HOW A PAGE LOADS
 //   1. The HTML shell (<main id="app" data-page="…" data-root="…">) is static.
 //   2. This module reads data-page and data-root, then fetches the two JSON
-//      files that build.py wrote: data/content.json + data/posts.json.
+//      files in data/: data/content.json + data/posts.json.
 //   3. One build*() function per page type turns that data into an HTML string.
 //   4. The string is put into <main>, then initMotion() (js/motion.js) wires
 //      up scroll reveal + hover effects.
 //
-// PAGE TYPES (the data-page values, set by build.py's shell()):
+// PAGE TYPES (the data-page values, set on each HTML shell's <main>):
 //   "home"            -> buildHome()            (index.html)
 //   "about"           -> buildAbout()           (about.html)
 //   "projects"        -> buildProjects()        (projects.html)
@@ -20,7 +20,7 @@
 //   "blog"            -> buildBlogIndex()       (blog.html)
 //   "post:<slug>"     -> buildBlogPost()        (blog/<slug>.html)
 //
-// DATA SHAPE (from data/content.json — see build.py's parse_content()):
+// DATA SHAPE (from data/content.json):
 //   D["GLOBAL"]          {field: [value]}                    site-wide copy
 //   D["PAGE COPY"]       {page: entry}                       copy for home/about/creative/story
 //   D["PROJECTS"]        {"project/<slug>": entry}
@@ -39,8 +39,8 @@ const app = document.getElementById("app");      // the <main id="app"> to fill
 const ROOT = app.dataset.root || "";              // "" at the root, "../" one folder down
 const PAGE = app.dataset.page || "";              // which page builder to run (see table above)
 
-// ICONS = data/icons.json: {name: "<svg …>"} — build.py writes it from
-// assets/icons/*.svg. Filled by boot() before any builder runs.
+// ICONS = data/icons.json: {name: "<svg …>"} — copied from assets/icons/*.svg.
+// Filled by boot() before any builder runs.
 let ICONS = {};
 
 // icon(name, cls="") — inline one SVG icon. Wrapped in <span class="icon">
@@ -364,6 +364,12 @@ function buildProjectDetail(D, slug) {
       break;
     }
   }
+  // A real screenshot when the entry has `image:` (file in assets/media/),
+  // otherwise the dashed placeholder box.
+  const img = first(meta, "image");
+  const mediaHtml = img
+    ? `<figure class="media"><img src="${ROOT}assets/media/${plain(img)}" alt="${plain(first(meta, "title"))} screenshot" loading="lazy"></figure>`
+    : `<div class="media-slot"><span>screenshot — to be added</span></div>`;
   const labels = {};
   for (const s of order) labels[s] = first(projects["project/" + s].meta, "title");
   return `
@@ -376,7 +382,7 @@ function buildProjectDetail(D, slug) {
     <p class="lead">${plain(first(meta, "summary"))}</p>
     ${linkHtml}
     ${outcome ? `<div class="outcome"><div class="eyebrow">Outcome</div><p>${inline(outcome)}</p></div>` : ""}
-    <div class="media-slot"><span>screenshot — to be added</span></div>
+    ${mediaHtml}
   </div>
 </section>
 
@@ -629,7 +635,7 @@ function mdBody(text) {
 }
 
 // buildBlogIndex(posts) — blog.html: one .post-row per post (date, title,
-// summary), newest first (build.py already sorted them). No posts -> a note.
+// summary), newest first (the data is sorted newest first). No posts -> a note.
 function buildBlogIndex(posts) {
   let items;
   if (posts.length) {
@@ -691,7 +697,7 @@ function buildBlogPost(posts, slug) {
 async function boot() {
   // D = data/content.json, posts = data/posts.json (fetched in parallel).
   try {
-    // icons.json = {name: svg source} built from assets/icons/ (see build.py).
+    // icons.json = {name: svg source} copied from assets/icons/.
     const [D, posts, icons] = await Promise.all([
       fetch(ROOT + "data/content.json").then((r) => r.json()),
       fetch(ROOT + "data/posts.json").then((r) => r.json()),

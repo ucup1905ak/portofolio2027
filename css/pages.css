@@ -22,6 +22,7 @@
 }
 .hero__photo img {
   width: 100%;
+  height: auto;        /* without this the height="1467" attribute wins and the photo is 1467px tall */
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center top;
@@ -67,4 +68,18 @@
 
 @media (min-width: 720px) {
   .now { grid-template-columns: repeat(3, 1fr); gap: var(--s-8); }
+}
+
+/* ---------- phone (max-width 560px) -------------------------------------- */
+
+@media (max-width: 560px) {
+  .hero { padding: 32px 0 24px; }
+  .hero__name { font-size: clamp(40px, 12vw, 56px); }
+  .hero__tagline { font-size: var(--fs-2xl); }
+  .hero__photo img { aspect-ratio: 4 / 5; }   /* a little shorter so the tagline sits closer to the first screen */
+  .now { gap: var(--s-5); }
+  .page-head { padding: 44px 0 28px; }
+  .page-head h1 { font-size: clamp(32px, 9vw, 44px); }
+  .page-head .lead { font-size: var(--fs-lg); }
+  .page-head .cn { display: block; margin-left: 0; margin-top: 6px; }
 }

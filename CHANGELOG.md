@@ -2,6 +2,15 @@
 
 Keep a Changelog format, SemVer.
 
+## [1.6.0] - 2026-12-24
+
+### Added
+- Mobile layout pass: phone gutter + section rhythm (`--gutter: 20px`, `--s-9: 40px`), smaller hero/page headings, hero photo fixed (`height: auto` so the `height="1467"` attribute no longer makes it 1467px tall; 4:5 on phones), phone padding for page-head / cards / doc blocks, stacked pager and footer, taller tap targets, no hover lift on touch screens, dropdown shadow + scroll, menu closes on outside tap / Escape / link tap, `viewport-fit=cover` + safe-area padding in `.wrap`.
+- Detail pages render a real screenshot when the entry has `image:` (`.media` figure); Warung+ (IWIK) now shows `assets/media/project-iwik.png`.
+
+### Removed
+- `build.py` — the HTML shells and `data/*.json` are committed static files now; the site has no build step. `content.md` / `posts/*.md` stay as the readable reference copy.
+
 ## [1.5.0] - 2026-12-24
 
 ### Added

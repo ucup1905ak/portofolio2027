@@ -80,6 +80,11 @@
   --gutter: 24px;
   --nav-h: 60px;
 
+/* Phones get a tighter gutter and less vertical section padding. */
+@media (max-width: 560px) {
+  :root { --gutter: 20px; --s-9: 40px; }
+}
+
   /* ---- radii -------------------------------------------------------------
      --r-1 6px (menu button)  --r-2 8px (images, callouts, media slots)
      --r-3 10px (cards, tcards)  --r-pill 999px (buttons, chips) */

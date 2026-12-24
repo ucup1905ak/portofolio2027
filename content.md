@@ -1,9 +1,10 @@
-# Portfolio content — source for build.py
+# Portfolio content — readable copy
 
 Adapted from ../CONTENT-FILL-IN.md and ../cv-draft-2026-12-16.md (verbatim copy, placeholders removed).
-Edit this file, then run `python build.py`.
 
-Rules: `- key: value` lines; repeat a key for several bullets; lines with `[add` are dropped by build.py.
+Reference only: the site reads `data/content.json`, not this file. Edit the JSON to change what the page shows, and keep this copy in step if you edit it at all.
+
+Rules: `- key: value` lines; repeat a key for several bullets.
 
 ## GLOBAL
 
@@ -122,6 +123,7 @@ Rules: `- key: value` lines; repeat a key for several bullets; lines with `[add`
 - stack: Python, PyQt6, SQLite, ReportLab, OpenPyXL
 - status: public
 - link: https://github.com/ucup1905ak/iwik
+- image: project-iwik.png
 
 #### Basic Information
 - Title / Position: Warung+ (IWIK) — Point of Sale desktop application

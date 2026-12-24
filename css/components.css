@@ -79,9 +79,12 @@
     top: var(--nav-h);
     background: var(--bg);
     border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
     flex-direction: column;
     gap: 0;
     padding: 8px var(--gutter) 16px;
+    max-height: calc(100vh - var(--nav-h));
+    overflow-y: auto;
   }
   .nav__links a { padding: 10px 0; font-size: var(--fs-base); }
   .nav__links.is-open { display: flex; }
@@ -201,6 +204,18 @@
   max-width: 720px;
 }
 .media-slot--small { min-height: 84px; margin-top: 0; }
+
+/* .media — a real image inside a detail page (content meta `image:`),
+   replaces the dashed .media-slot placeholder when the file exists. */
+.media {
+  margin: var(--s-7) 0 0;
+  max-width: 720px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  overflow: hidden;
+  background: var(--wash);
+}
+.media img { width: 100%; height: auto; display: block; }
 
 .section--detail { padding-top: 40px; }
 .doc { max-width: 760px; }
@@ -351,3 +366,24 @@
 .footer__links { display: flex; flex-wrap: wrap; gap: var(--s-5); }
 .footer__links a { display: inline-flex; align-items: center; gap: 6px; }
 .footer__line { color: var(--muted); margin: 0; }
+
+/* ---------- phone (max-width 560px) -------------------------------------- */
+
+@media (max-width: 560px) {
+  .card { padding: 18px; }
+  .quote { font-size: 19px; }
+  .tcard { flex-basis: 86%; padding: 18px; }
+  .doc-section { padding: var(--s-5) 0; }
+  .outcome { padding: 16px 18px; }
+  .pager { flex-direction: column; gap: 12px; }
+  .pager__next { margin-left: 0; text-align: left; }
+  .footer__inner { flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+  .btn { padding: 11px 16px; }        /* taller tap target */
+  .nav__toggle { min-height: 40px; }
+  .post__body p { font-size: 17px; }
+}
+
+/* Touch screens: no hover lift on cards (it sticks after a tap). */
+@media (hover: none) {
+  .card:hover { transform: none; }
+}
