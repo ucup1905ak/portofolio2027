@@ -29,7 +29,8 @@
   top: 0;
   z-index: var(--z-nav);
   background: var(--nav-bg);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
   border-bottom: 1px solid var(--line);
 }
 .nav__inner {
@@ -101,8 +102,8 @@
   transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 .btn:hover { background: var(--ink); color: var(--bg); text-decoration: none; }
-.btn--primary { background: var(--ink); color: var(--bg); }
-.btn--primary:hover { background: var(--bg); color: var(--ink); }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn--primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
 /* ---------- chips & cards */
 
@@ -117,7 +118,7 @@
   color: var(--muted);
   border: 1px solid var(--line);
 }
-.chip--status { color: var(--ink); border-color: var(--ink); background: transparent; }
+.chip--status { color: var(--accent); border-color: var(--accent); background: transparent; }
 
 .cards { display: grid; grid-template-columns: 1fr; gap: var(--s-4); }
 @media (min-width: 680px) {
@@ -136,7 +137,7 @@
   border: 1px solid var(--line);
   border-radius: var(--r-3);
   padding: 22px;
-  background: var(--bg);
+  background: var(--wash);
   transition: border-color var(--t-fast) ease, transform var(--t-fast) ease;
 }
 .card:hover { border-color: var(--ink); text-decoration: none; transform: translateY(-2px); }
@@ -148,7 +149,7 @@
   margin-top: auto;
   padding-top: 8px;
 }
-.card--award { border-top: 2px solid var(--ink); }
+.card--award { border-top: 2px solid var(--accent); }
 
 /* ---------- skills, lists, quote (about) */
 
@@ -166,7 +167,7 @@
 .quote {
   margin: 36px 0 0;
   padding-left: var(--s-5);
-  border-left: 2px solid var(--ink);
+  border-left: 2px solid var(--accent);
   font-size: 21px;
   line-height: 1.4;
   letter-spacing: -0.01em;

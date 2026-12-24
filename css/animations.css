@@ -10,7 +10,7 @@
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: var(--ink);
+  background: var(--accent);
   transform: scaleX(var(--scroll, 0));
   transform-origin: 0 50%;
   pointer-events: none;
@@ -42,7 +42,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(17, 17, 17, 0.06), transparent 60%);
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 122, 75, 0.18), transparent 60%);
   opacity: 0;
   transition: opacity var(--t-fast) var(--ease);
 }

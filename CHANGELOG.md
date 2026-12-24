@@ -2,6 +2,12 @@
 
 Keep a Changelog format, SemVer.
 
+## [1.4.0] - 2026-12-24
+
+### Changed
+- New palette "Jinling Ink & Copper + Glass Metal" applied through `css/tokens.css`: canvas `#0F1115`, surface `#171A21`, text `#ECEAE4`, muted `#9AA0AC`, border `#262836`, accent `#C97A4B`, nav glass `rgba(100,112,130,0.28)` + `blur(12px)`.
+- Accent wiring: primary button, `chip--status`, reading-progress line, quote rule, award-card rule, Now-strip rule, hero Chinese name, hover spotlight glow. Cards now sit on the `--wash` surface. `color-scheme: dark` on `<html>`.
+
 ## [1.3.0] - 2026-12-24
 
 ### Added

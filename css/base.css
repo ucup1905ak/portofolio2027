@@ -2,7 +2,10 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;   /* dark scrollbars / form controls to match --bg */
+}
 
 body {
   margin: 0;

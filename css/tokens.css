@@ -1,26 +1,35 @@
 /* tokens.css — design tokens (CSS custom properties ONLY, no rules).
    Depends on: nothing. Used by: base, layout, components, pages, animations.
 
+   THEME: "Jinling Ink & Copper" — dark canvas, parchment text, copper accent,
+   glass-metal (translucent grey + blur) on the sticky nav.
+
    Every colour/size/radius/duration in the other files comes from here, so a
-   new palette is a change in this file alone. Example: the light "paper" theme
-   below uses ink-on-white; a dark theme swaps --bg/--ink/--muted/--line/--wash. */
+   new palette is a change in this file alone. */
 
 :root {
   /* ---- colour ------------------------------------------------------------
-     --bg         page background (also card background)
-     --ink        main text + strong lines/borders (buttons, rules, active state)
-     --muted      secondary text: captions, .eyebrow, dates, summaries
-     --line       hairline borders between sections/cards/rows
-     --line-strong dashed border of the media placeholder slots
-     --wash       very light grey fill: chips, outcome callout, media slots
-     --nav-bg     translucent nav background (blurred behind via backdrop-filter) */
-  --bg: #ffffff;
-  --ink: #111111;
-  --muted: #6b6b6b;
-  --line: #e4e4e4;
-  --line-strong: #cfcfcf;
-  --wash: #f6f6f4;
-  --nav-bg: rgba(255, 255, 255, 0.94);
+     --bg          Canvas      Deep Ink           #0F1115  page background
+     --wash        Surface     Midnight Slate     #171A21  chips, cards, callouts, media slots
+     --ink         Text primary Raw Parchment     #ECEAE4  main text, borders, strong lines
+     --muted       Text muted  Mist Blue-Gray     #9AA0AC  captions, .eyebrow, dates, summaries
+     --line        Border      Dark Iron          #262836  hairline borders
+     --line-strong Border (dashed)  glass grey 55% alpha   media placeholder outline
+     --accent      Accent      Burnt Copper       #C97A4B  status chips, primary button,
+                                                           progress line, quote rule, award rules
+     --glass       Glass Metal rgba(100,112,130,0.28)      nav background (with --blur)
+     --blur        backdrop-filter radius         12px     .nav only
+     --nav-bg      alias of --glass                                          */
+  --bg: #0F1115;
+  --wash: #171A21;
+  --ink: #ECEAE4;
+  --muted: #9AA0AC;
+  --line: #262836;
+  --line-strong: rgba(100, 112, 130, 0.55);
+  --accent: #C97A4B;
+  --glass: rgba(100, 112, 130, 0.28);
+  --blur: 12px;
+  --nav-bg: var(--glass);
 
   /* ---- type --------------------------------------------------------------
      --sans / --mono  the two font stacks: Helvetica body, monospace labels
