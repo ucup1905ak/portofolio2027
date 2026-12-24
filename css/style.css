@@ -12,6 +12,22 @@
      pages.css       home hero, Now strip                                (tokens, layout, components)
      animations.css  scroll reveal, hover spotlight, reading progress    (components, pages)
 
+
+   CLASS NAMING (BEM-lite) used in every module:
+     block            e.g. .card, .nav, .timeline
+     block__element   e.g. .card__title, .nav__links, .timeline__item
+     block--modifier  e.g. .btn--primary, .chip--status, .cards--2
+   So .card__title is "the title element inside a card", never a separate idea.
+
+   HTML CLASSES THAT ARE ADDED BY JAVASCRIPT (look for .reveal, .is-in,
+   .is-hover, .motion-ready in animations.css and js/motion.js):
+     .motion-ready  on <html>    js is running -> show the nav progress line
+     .reveal/.is-in on blocks    scroll-reveal (hidden until scrolled into view)
+     .is-hover      on .card/.tcard  hover spotlight glow (--mx/--my pointer position)
+     .is-open       on .nav__links   mobile menu open (js/nav.js)
+     data-page / data-root on <main>  tell js/app.js which page to render + the
+                                  relative prefix ("" or "../") for links/fetches
+
    To add a file: write it with a "Depends on:" line, import it below at the
    right point in the cascade, and add a row to this map.
    ========================================================================= */

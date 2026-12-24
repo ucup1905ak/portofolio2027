@@ -1,8 +1,19 @@
-/* tokens.css — design tokens (CSS custom properties only, no rules).
-   Depends on: nothing. Used by: base, layout, components, pages, animations. */
+/* tokens.css — design tokens (CSS custom properties ONLY, no rules).
+   Depends on: nothing. Used by: base, layout, components, pages, animations.
+
+   Every colour/size/radius/duration in the other files comes from here, so a
+   new palette is a change in this file alone. Example: the light "paper" theme
+   below uses ink-on-white; a dark theme swaps --bg/--ink/--muted/--line/--wash. */
 
 :root {
-  /* colour */
+  /* ---- colour ------------------------------------------------------------
+     --bg         page background (also card background)
+     --ink        main text + strong lines/borders (buttons, rules, active state)
+     --muted      secondary text: captions, .eyebrow, dates, summaries
+     --line       hairline borders between sections/cards/rows
+     --line-strong dashed border of the media placeholder slots
+     --wash       very light grey fill: chips, outcome callout, media slots
+     --nav-bg     translucent nav background (blurred behind via backdrop-filter) */
   --bg: #ffffff;
   --ink: #111111;
   --muted: #6b6b6b;
@@ -11,7 +22,20 @@
   --wash: #f6f6f4;
   --nav-bg: rgba(255, 255, 255, 0.94);
 
-  /* type */
+  /* ---- type --------------------------------------------------------------
+     --sans / --mono  the two font stacks: Helvetica body, monospace labels
+     --fs-2xs (11px)  chips, .field labels
+     --fs-xs  (12px)  .eyebrow, doc-section headings, dates, footer
+     --fs-sm  (13px)  nav brand/links, buttons, pager, .back
+     --fs-md  (14px)  nav links, .note, small body text
+     --fs-base(16px)  body text (the <body> default)
+     --fs-lg  (17px)  about paragraphs, outcome text, .post__body .bullets
+     --fs-xl  (19px)  page-head .lead, .tcard__inst
+     --fs-2xl (20px)  h3, card titles, post-row titles
+     --fs-3xl (22px)  hero tagline
+     --fs-4xl (24px)  post body h2
+     --fs-5xl (32px)  h2
+     --lh     1.6     base line-height */
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --fs-2xs: 11px;
@@ -27,7 +51,8 @@
   --fs-5xl: 32px;
   --lh: 1.6;
 
-  /* space */
+  /* ---- space --------------------------------------------------------------
+     A 4px-based scale used for paddings, margins and gaps. */
   --s-1: 4px;
   --s-2: 8px;
   --s-3: 12px;
@@ -38,22 +63,31 @@
   --s-8: 36px;
   --s-9: 56px;
 
-  /* layout */
+  /* ---- layout -------------------------------------------------------------
+     --max     max content width (.wrap)
+     --gutter  left/right page padding (.wrap)
+     --nav-h   sticky nav height (also the dropdown top on mobile) */
   --max: 1120px;
   --gutter: 24px;
   --nav-h: 60px;
 
-  /* radii */
+  /* ---- radii -------------------------------------------------------------
+     --r-1 6px (menu button)  --r-2 8px (images, callouts, media slots)
+     --r-3 10px (cards, tcards)  --r-pill 999px (buttons, chips) */
   --r-1: 6px;
   --r-2: 8px;
   --r-3: 10px;
   --r-pill: 999px;
 
-  /* motion */
+  /* ---- motion ------------------------------------------------------------
+     --t-fast   0.15s  small hover colour changes (.btn, .card border)
+     --t-reveal 0.6s   scroll-reveal fade/slide
+     --ease     cubic-bezier(.2,.7,.2,1)  used by both */
   --t-fast: 0.15s;
   --t-reveal: 0.6s;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  /* layers */
+  /* ---- layers -------------------------------------------------------------
+     --z-nav  z-index of the sticky header (above all page content) */
   --z-nav: 20;
 }

@@ -1,16 +1,55 @@
-// Client-side renderer: reads data/content.json + data/posts.json (written by
-// build.py from content.md and posts/*.md) and renders the page named by
-// <main id="app" data-page="..."> into it.
+// js/app.js — client-side renderer for every page of the site.
+//
+// HOW A PAGE LOADS
+//   1. The HTML shell (<main id="app" data-page="…" data-root="…">) is static.
+//   2. This module reads data-page and data-root, then fetches the two JSON
+//      files that build.py wrote: data/content.json + data/posts.json.
+//   3. One build*() function per page type turns that data into an HTML string.
+//   4. The string is put into <main>, then initMotion() (js/motion.js) wires
+//      up scroll reveal + hover effects.
+//
+// PAGE TYPES (the data-page values, set by build.py's shell()):
+//   "home"            -> buildHome()            (index.html)
+//   "about"           -> buildAbout()           (about.html)
+//   "projects"        -> buildProjects()        (projects.html)
+//   "project:<slug>"  -> buildProjectDetail()   (projects/<slug>.html)
+//   "experience"      -> buildExperience()      (experience.html)
+//   "academia"        -> buildAcademia()        (academia.html)
+//   "academia:<slug>" -> buildAcademiaDetail()  (academia/<slug>.html)
+//   "creative"        -> buildCreative()        (creative.html)
+//   "blog"            -> buildBlogIndex()       (blog.html)
+//   "post:<slug>"     -> buildBlogPost()        (blog/<slug>.html)
+//
+// DATA SHAPE (from data/content.json — see build.py's parse_content()):
+//   D["GLOBAL"]          {field: [value]}                    site-wide copy
+//   D["PAGE COPY"]       {page: entry}                       copy for home/about/creative/story
+//   D["PROJECTS"]        {"project/<slug>": entry}
+//   D["ACADEMIA DETAIL"] {"academia/<slug>": entry}
+//   D["ACADEMIA PAGE"]   {"recognition": entry, "certifications": entry}
+//   D["EXPERIENCE"]      {"experience/<slug>": entry}
+//   D["CREATIVE"]        {"creative/<nn-name>": entry}
+//   D["ORDER"]           {"projects": [...], "academia": [...]}  display order
+//   entry = { meta: {field: [value]}, blocks: {name: [[field, value]]}, items: [[field, value]] }
+//   posts (data/posts.json) = [{slug, title, date, summary, body}]
 
 import { initMotion } from "./motion.js";
 
-const app = document.getElementById("app");
-const ROOT = app.dataset.root || "";
-const PAGE = app.dataset.page || "";
+// --- element + the two data attributes the shell provides -------------------
+const app = document.getElementById("app");      // the <main id="app"> to fill
+const ROOT = app.dataset.root || "";              // "" at the root, "../" one folder down
+const PAGE = app.dataset.page || "";              // which page builder to run (see table above)
 
+// --- tiny helpers ------------------------------------------------------------
+
+// esc(s) — escape text for HTML elements: & < > become entities, null -> "".
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// plain(s) — esc() plus " -> &quot;. Use it for text placed inside attributes
+// (href="…", alt="…"). Use esc()/inline() for text between tags.
 const plain = (s) => esc(s).replace(/"/g, "&quot;");
 
+// inline(text) — the tiny Markdown subset content.md uses, safe for HTML:
+//   **bold** -> <strong>, `code` -> <code>, [label](https://…) -> <a>,
+//   and bare https://… URLs become links. Everything is escaped first.
 function inline(text) {
   let t = esc(text);
   t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
@@ -20,12 +59,21 @@ function inline(text) {
   return t;
 }
 
+// first(mapping, key, default="") — the first value of a meta field.
+// meta is {field: [values]} (every repeated line appends to the list), so the
+// renderer always reads meta fields through this. Missing -> default.
 const first = (m, k, d = "") => (m && m[k] && m[k].length ? m[k][0] : d);
 
+// chip(text, cls="") — one pill: <span class="chip [cls]">text</span>.
+// cls "chip--status" is the outlined (ink) flavour.
 function chip(text, cls = "") {
   return `<span class="chip${cls ? " " + cls : ""}">${plain(text)}</span>`;
 }
 
+// chipsFor(meta) — the chip row for a project/academia card:
+//   status (if any) as a chip--status, then the "stack" string split on commas
+//   into plain chips. Example stack in content.md: "Python, SQLite FTS5, MCP".
+// Returns "" when there is nothing to show.
 function chipsFor(meta) {
   let out = "";
   const status = first(meta, "status");
@@ -35,6 +83,11 @@ function chipsFor(meta) {
   return out ? `<div class="chips">${out}</div>` : "";
 }
 
+// docBlocks(blocks, skip=["Outcome"]) — renders the #### blocks of a detail
+// page as <section class="doc-section"> lists. blocks is {name: [[field,value]]}.
+// Rows whose field is in `skip` are dropped (Outcome is shown in the callout
+// above the list, not repeated here). A null field prints without the .field
+// label. Returns "" when everything was skipped.
 function docBlocks(blocks, skip = ["Outcome"]) {
   let out = "";
   for (const [name, rows] of Object.entries(blocks || {})) {
@@ -48,6 +101,9 @@ function docBlocks(blocks, skip = ["Outcome"]) {
   return out;
 }
 
+// outcomeOf(entry) — the one-line "Outcome" summary of a detail page:
+// the "Outcome" row inside blocks["Results & Achievements"], else meta.outcome,
+// else "". (buildProjectDetail() falls back further to the first result row.)
 function outcomeOf(entry) {
   for (const [f, v] of entry.blocks["Results & Achievements"] || []) {
     if (f === "Outcome") return v;
@@ -55,6 +111,12 @@ function outcomeOf(entry) {
   return first(entry.meta, "outcome");
 }
 
+// pager(labels, items, idx, folder) — previous / next links for a detail page.
+//   labels : {slug: title} for link text
+//   items  : the ORDER array (["neko", …]) — its index gives prev/next
+//   idx    : index of the current slug in items
+//   folder : "projects" or "academia"
+// ROOT prefixes the href so it works from a one-level-deep page (../projects/…).
 function pager(labels, items, idx, folder) {
   let links = "";
   if (idx > 0) {
@@ -70,6 +132,9 @@ function pager(labels, items, idx, folder) {
 
 // ---------------------------------------------------------------- pages
 
+// buildHome(D) — index.html: hero (portrait, tagline, three buttons), the
+// "Now" strip (three items from D["PAGE COPY"].home.meta, keys "Now strip 1..3")
+// and three featured cards: two projects + the weex-pos award, hard-coded here.
 function buildHome(D) {
   const G = D["GLOBAL"];
   const copy = D["PAGE COPY"];
@@ -147,6 +212,10 @@ function buildHome(D) {
 `;
 }
 
+// buildAbout(D) — about.html: intro + summary, specialization list,
+// skills (lists.skills.meta.label[i] paired with .body[i]), and
+// "beyond academics" (lists.beyond.items) + the philosophy quote.
+// Each row in ABOUT LISTS is [field, value]; field is the label line.
 function buildAbout(D) {
   const copy = D["PAGE COPY"];
   const lists = D["ABOUT LISTS"];
@@ -210,6 +279,9 @@ function buildAbout(D) {
 `;
 }
 
+// buildProjects(D) — projects.html: one card per slug in D["ORDER"].projects,
+// in that order. Card = chips (status/stack) + title + summary + "Read more".
+// Detail pages exist at projects/<slug>.html for the same slugs.
 function buildProjects(D) {
   const projects = D["PROJECTS"];
   const order = D["ORDER"].projects;
@@ -240,6 +312,10 @@ function buildProjects(D) {
 `;
 }
 
+// buildProjectDetail(D, slug) — projects/<slug>.html: back link, chips, title,
+// summary, optional "Visit live site" button (meta.link), the Outcome callout,
+// a media placeholder, then all doc blocks and the pager.
+// slug is the part after "project:" in data-page.
 function buildProjectDetail(D, slug) {
   const projects = D["PROJECTS"];
   const order = D["ORDER"].projects;
@@ -280,6 +356,9 @@ function buildProjectDetail(D, slug) {
 `;
 }
 
+// buildExperience(D) — experience.html: every D["EXPERIENCE"] entry becomes a
+// .timeline__item (dates, role, org + place, optional Details bullets) inside
+// one of two groups chosen by meta.group: "Professional" or "Leadership".
 function buildExperience(D) {
   const exp = D["EXPERIENCE"];
   const groups = { Professional: "", Leadership: "" };
@@ -314,6 +393,10 @@ ${sections}
 `;
 }
 
+// buildAcademia(D) — academia.html: the two awarded entries (weex-pos, pnc)
+// as cards, the "recognition" and "certifications" lists from ACADEMIA PAGE,
+// the three school nodes (smak, uajy, nxzu) in a horizontal scroller, and the
+// story paragraphs from PAGE COPY["academia story"].meta.Body.
 function buildAcademia(D) {
   const acad = D["ACADEMIA DETAIL"];
   const pageSec = D["ACADEMIA PAGE"];
@@ -390,6 +473,8 @@ function buildAcademia(D) {
 `;
 }
 
+// buildAcademiaDetail(D, slug) — academia/<slug>.html: back link, dates + badge
+// chips, title, one-liner, outcome callout, image placeholder, doc blocks, pager.
 function buildAcademiaDetail(D, slug) {
   const acad = D["ACADEMIA DETAIL"];
   const order = D["ORDER"].academia;
@@ -421,6 +506,10 @@ function buildAcademiaDetail(D, slug) {
 `;
 }
 
+// buildCreative(D) — creative.html: one .creative row per D["CREATIVE"] entry,
+// sorted by key (so 01-…, 02-… stay in order). The number shown is the "01"
+// prefix of the key (split on "/" then on "-"). Each row has a small placeholder
+// strip of 3 media slots (shortcut: 3 fixed slots, no real media yet).
 function buildCreative(D) {
   const copy = D["PAGE COPY"];
   const creative = D["CREATIVE"];
@@ -455,6 +544,10 @@ function buildCreative(D) {
 
 // ---------------------------------------------------------------- blog
 
+// mdBody(text) — the minimal Markdown renderer for blog post bodies:
+//   "## X"  -> <h2>, "- X" -> <li> inside one <ul class="bullets">,
+//   any other non-empty line -> paragraph text (blank line closes things).
+// Same inline() rules as everywhere else. It is not a full Markdown parser.
 function mdBody(text) {
   const out = [];
   let para = [];
@@ -498,6 +591,8 @@ function mdBody(text) {
   return out.join("\n");
 }
 
+// buildBlogIndex(posts) — blog.html: one .post-row per post (date, title,
+// summary), newest first (build.py already sorted them). No posts -> a note.
 function buildBlogIndex(posts) {
   let items;
   if (posts.length) {
@@ -529,6 +624,8 @@ function buildBlogIndex(posts) {
 `;
 }
 
+// buildBlogPost(posts, slug) — blog/<slug>.html: find the post by slug, render
+// date, title and mdBody(post.body). Missing slug -> a "Post not found." note.
 function buildBlogPost(posts, slug) {
   const post = posts.find((p) => p.slug === slug);
   if (!post) return `<p class="note">Post not found.</p>`;
@@ -546,7 +643,16 @@ function buildBlogPost(posts, slug) {
 
 // ---------------------------------------------------------------- boot
 
+// boot() — the entry point. Fetch both JSON files in parallel, pick a builder
+// by PAGE (data-page) and insert its HTML into <main>; then start the motion
+// layer (js/motion.js). On any error the message is shown instead of a blank page.
+//
+// The slice() offsets drop the "<prefix>:" part of data-page:
+//   "project:neko".slice(8)  -> "neko"
+//   "academia:uajy".slice(9) -> "uajy"
+//   "post:hello".slice(5)    -> "hello"
 async function boot() {
+  // D = data/content.json, posts = data/posts.json (fetched in parallel).
   try {
     const [D, posts] = await Promise.all([
       fetch(ROOT + "data/content.json").then((r) => r.json()),

@@ -2,6 +2,11 @@
 
 Keep a Changelog format, SemVer.
 
+## [1.2.1] - 2026-12-24
+
+### Changed
+- Documentation pass, no behaviour change: every function and non-obvious variable in `build.py`, `js/app.js`, `js/motion.js` and `js/nav.js` carries a comment block; `css/tokens.css` documents each variable; `css/style.css` lists the class naming conventions and the JS-added classes.
+
 ## [1.2.0] - 2026-12-24
 
 ### Changed
