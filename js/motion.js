@@ -22,7 +22,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
  * initMotion() — call once after a page has been rendered into <main>.
  * Sets up: reading progress, scroll reveal, hover spotlight.
  */
-export function initMotion() {
+function initMotion() {
   const main = document.getElementById("app");   // the <main> holding the page
   if (!main || reduceMotion) return;             // nothing to do / user opted out
   document.documentElement.classList.add("motion-ready");   // shows .nav::after

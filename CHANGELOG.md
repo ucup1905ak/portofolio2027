@@ -2,6 +2,14 @@
 
 Keep a Changelog format, SemVer.
 
+## [1.8.0] - 2026-12-25
+
+### Changed
+- Site now opens straight from disk (`file://`): `data/content.json` / `posts.json` / `icons.json` became classic scripts `data/content.js` / `posts.js` / `icons.js` assigning `window.SITE_CONTENT` / `SITE_POSTS` / `SITE_ICONS`; the HTML shells load `js/app.js` and `js/nav.js` as `defer` scripts instead of ES modules; `js/motion.js` is loaded by `boot()` as a classic script. `fetch()` and `type="module"` are blocked on `file://`, which is why only the header and footer rendered before. No build step added.
+
+### Fixed
+- New blog post got slug `this-is-farel` (was `This is Farel`, not a valid URL) and shell `blog/this-is-farel.html`.
+
 ## [1.7.1] - 2026-12-24
 
 ### Added

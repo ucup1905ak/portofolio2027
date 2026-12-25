@@ -2,8 +2,12 @@
 //
 // HOW A PAGE LOADS
 //   1. The HTML shell (<main id="app" data-page="…" data-root="…">) is static.
-//   2. This module reads data-page and data-root, then fetches the two JSON
-//      files in data/: data/content.json + data/posts.json.
+//   2. This script reads data-page and data-root, then loads the data files
+//      in data/: data/content.js + data/posts.js + data/icons.js, which assign
+//      window.SITE_CONTENT / SITE_POSTS / SITE_ICONS. They are plain scripts,
+//      not JSON, so the site also runs straight from disk (file:// blocks
+//      fetch() and ES modules).
+//      js/motion.js is loaded the same way as a classic script (initMotion).
 //   3. One build*() function per page type turns that data into an HTML string.
 //   4. The string is put into <main>, then initMotion() (js/motion.js) wires
 //      up scroll reveal + hover effects.
@@ -33,8 +37,6 @@
 //   creative entries also carry links: [[label, kind, url, embed]]
 //   (Google Drive assets; embed = "" | "image" | "video")
 //   posts (data/posts.json) = [{slug, title, date, summary, body}]
-
-import { initMotion } from "./motion.js";
 
 // --- element + the two data attributes the shell provides -------------------
 const app = document.getElementById("app");      // the <main id="app"> to fill
@@ -737,16 +739,29 @@ function buildBlogPost(posts, slug) {
 //   "project:neko".slice(8)  -> "neko"
 //   "academia:uajy".slice(9) -> "uajy"
 //   "post:hello".slice(5)    -> "hello"
+// loadScript(src) — append a classic <script> and resolve when it has run.
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error("Failed to load " + src));
+    document.head.appendChild(s);
+  });
+}
+
 async function boot() {
-  // D = data/content.json, posts = data/posts.json (fetched in parallel).
+  // D = data/content.js, posts = data/posts.js, icons = data/icons.js.
   try {
-    // icons.json = {name: svg source} copied from assets/icons/.
-    const [D, posts, icons] = await Promise.all([
-      fetch(ROOT + "data/content.json").then((r) => r.json()),
-      fetch(ROOT + "data/posts.json").then((r) => r.json()),
-      fetch(ROOT + "data/icons.json").then((r) => r.json()),
+    await Promise.all([
+      loadScript(ROOT + "js/motion.js"),
+      loadScript(ROOT + "data/content.js"),
+      loadScript(ROOT + "data/posts.js"),
+      loadScript(ROOT + "data/icons.js"),
     ]);
-    ICONS = icons;
+    const D = window.SITE_CONTENT;
+    const posts = window.SITE_POSTS;
+    ICONS = window.SITE_ICONS || {};
     let html = "";
     if (PAGE === "home") html = buildHome(D);
     else if (PAGE === "about") html = buildAbout(D);

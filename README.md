@@ -4,7 +4,7 @@
 
 ![HTML](https://img.shields.io/badge/HTML-plain-e34f26?style=flat-square)
 ![CSS](https://img.shields.io/badge/CSS-hand--written-1572b6?style=flat-square)
-![JS](https://img.shields.io/badge/JS-ES%20modules-f7df1e?style=flat-square)
+![JS](https://img.shields.io/badge/JS-plain%20classic%20scripts-f7df1e?style=flat-square)
 
 *Static personal portfolio for Farelino Alexander Kim — plain HTML, CSS and JS, no build step.*
 
@@ -14,21 +14,21 @@
 
 ## What it is
 
-A static portfolio (23 pages) served from GitHub Pages. Every route is a small HTML shell (head, nav, footer, `<main data-page="…">`) plus the JSON in `data/`; `js/app.js` renders the page body in the browser from `data/content.json` and `data/posts.json`. No backend, no framework, no database, no build tool.
+A static portfolio (23 pages) served from GitHub Pages. Every route is a small HTML shell (head, nav, footer, `<main data-page="…">`) plus the data files in `data/`; `js/app.js` renders the page body in the browser from `data/content.js` and `data/posts.js`. No backend, no framework, no database, no build tool.
 
 - **Home** — hero with portrait, Now strip, featured work
 - **About** — intro, summary, specializations, skills, beyond academics
 - **Projects** — 10 project cards + 10 detail pages (Experience Documentation blocks)
 - **Experience** — professional and leadership timelines
 - **Academia** — awards, horizontal academic timeline, story, certifications + 5 detail pages
-- **Creative** — 8 subsection rows, each listing its Google Drive asset links (`links` in `data/content.json`)
-- **Blog** — static posts listed in `data/posts.json` (`blog/<slug>.html` shells)
+- **Creative** — 8 subsection rows, each listing its Google Drive asset links (`links` in `data/content.js`)
+- **Blog** — static posts listed in `data/posts.js` (`blog/<slug>.html` shells)
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `python -m http.server 8791` | Preview locally at http://127.0.0.1:8791 (fetching `data/*.json` needs http, not `file://`) |
+| open `index.html` | Works straight from disk (`file://`) — no server, no build step |
 
 Deploying is just pushing to `main` — GitHub Pages serves the files as they are.
 
@@ -41,18 +41,18 @@ Deploying is just pushing to `main` — GitHub Pages serves the files as they ar
 
 ## Editing the content
 
-- The live data is **`data/content.json`** (page copy, project/academia detail blocks, experience, creative) and **`data/posts.json`** (blog posts) — the page reads these directly.
+- The live data is **`data/content.js`** (page copy, project/academia detail blocks, experience, creative) and **`data/posts.js`** (blog posts) — plain scripts that assign `window.SITE_CONTENT` / `window.SITE_POSTS`, loaded by `js/app.js`. `.js` rather than `.json` so the site runs from `file://`, where `fetch()` and ES modules are blocked.
 - `content.md` and `posts/*.md` are the same copy in readable Markdown, kept as the reference draft; the site does not read them.
-- `data/icons.json` maps icon name → SVG source (copied from `assets/icons/*.svg`).
+- `data/icons.js` maps icon name → SVG source (`window.SITE_ICONS`, copied from `assets/icons/*.svg`).
 - A project detail page shows a real screenshot when the entry's `image` is set to a file in `assets/media/` (for example `project-iwik.png`); without it the page shows the dashed placeholder.
 
 ## Layout
 
 ```
 portofolio2027/
-+-- content.md        readable copy of the site copy (reference; the site reads data/content.json)
-+-- posts/            blog posts in Markdown (reference; the site reads data/posts.json)
-+-- data/             content.json, posts.json, icons.json (what the site actually loads)
++-- content.md        readable copy of the site copy (reference; the site reads data/content.js)
++-- posts/            blog posts in Markdown (reference; the site reads data/posts.js)
++-- data/             content.js, posts.js, icons.js (what the site actually loads)
 +-- css/style.css     entry: @imports the modules below (dependency map on top)
 +-- css/tokens.css    CSS variables (colour, type, space, radii, motion)
 +-- css/base.css      reset, typography, focus

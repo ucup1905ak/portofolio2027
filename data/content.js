@@ -1,4 +1,4 @@
-{
+window.SITE_CONTENT = {
  "GLOBAL": {
   "Tagline": [
    "I build and ship self-hosted web applications and AI systems."
@@ -2839,4 +2839,4 @@
    "pnc"
   ]
  }
-}
+};
