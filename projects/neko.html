@@ -37,8 +37,40 @@
     <nav id="nav-links" class="nav__links" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../projects.html" aria-current="page">Projects</a><a href="../experience.html">Experience</a><a href="../academia.html">Academia</a><a href="../creative.html">Creative</a><a href="../blog.html">Blog</a></nav>
   </div>
 </header>
-<main id="app" data-page="project:neko" data-root="../">
-<noscript><p class="note">This site renders with JavaScript — please enable it.</p></noscript>
+<main id="app">
+
+<section class="page-head page-head--detail">
+  <div class="wrap">
+    <a class="back" href="../projects.html">← Projects</a>
+    <div class="chips"><span class="chip chip--status">private</span><span class="chip">Python</span><span class="chip">SQLite FTS5</span><span class="chip">MCP</span></div>
+    <div class="detail-icon"><span class="icon icon--lg" aria-hidden="true"><svg class="lucide lucide-cat" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5"></path>
+  <path d="M8 14v.5"></path>
+  <path d="M16 14v.5"></path>
+  <path d="M11.25 16.25h1.5L12 17z"></path>
+</svg>
+</span></div>
+    <h1>Behavioural AGI Harness (Neko)</h1>
+    <p class="lead">Autonomous personal AI agent that runs as a continuing self rather than a chat session.</p>
+    
+    <div class="outcome"><div class="eyebrow">Outcome</div><p>An agent that keeps working between conversations — remembers, decides and acts across sessions at ~$0.01 per paid turn.</p></div>
+    <div class="media-slot"><span>screenshot — to be added</span></div>
+  </div>
+</section>
+
+<section class="section section--detail">
+  <div class="wrap doc">
+    <section class="doc-section"><h3>Basic Information</h3><ul class="doc-list"><li><span class="field">Title / Position</span>Behavioural AGI Harness (Neko), personal project</li><li><span class="field">Organization / Project</span>Independent</li><li><span class="field">Location</span>Nanjing, China</li><li><span class="field">Start and end dates</span>2026 – present</li><li><span class="field">Type</span>Personal project</li></ul></section>
+<section class="doc-section"><h3>Background</h3><ul class="doc-list"><li><span class="field">Purpose of the role</span>An autonomous personal AI agent that runs as a continuing self rather than a chat session — testing how an agent can remember, decide and act across sessions.</li></ul></section>
+<section class="doc-section"><h3>Responsibilities</h3><ul class="doc-list"><li><span class="field">Main duties</span>Solo project — design, build and maintain the agent loop, memory and tooling.</li><li><span class="field">Scope of authority</span>Own the architecture across the Python agent plugins, the SQLite memory store and the dashboard.</li></ul></section>
+<section class="doc-section"><h3>Contributions</h3><ul class="doc-list"><li><span class="field">What I personally did</span>Self-directed loop: a free 900-second beat decides whether a paid LLM turn (~$0.01) is worth spending; tracks open threads, promises and Brier-scored predictions, and files each turn into memory (Python, 9.5k lines across the agent plugins).</li><li><span class="field">What I personally did</span>Affect-appraisal ledger: every turn is scored on congruence and agency into a mood state stored per turn and injected into the next turn's context.</li><li><span class="field">What I personally did</span>Memory: SQLite FTS5 store with an MCP server — 3,575 archived documents (2,260 in the Neko corpus), plus a Markdown archive toolchain (schema lint, map-of-content, contradiction detection, migration, reindex).</li><li><span class="field">What I personally did</span>Short-term layer: per-turn injected open work with an open/claim/done lifecycle, so a new session sees what the previous one was doing.</li><li><span class="field">What I personally did</span>Read-only live dashboard over the system (memory, loop, affect, scheduled jobs, host, spend).</li></ul></section>
+<section class="doc-section"><h3>Results &amp; Achievements</h3><ul class="doc-list"><li><span class="field">Measurable outcomes</span>9.5k lines across the agent plugins</li><li><span class="field">Measurable outcomes</span>3,575 archived documents in the SQLite FTS5 memory store (2,260 Neko corpus)</li><li><span class="field">Measurable outcomes</span>Paid turns cost ~$0.01 each, gated by a 900-second free beat</li></ul></section>
+<section class="doc-section"><h3>Supporting Evidence</h3><ul class="doc-list"><li><span class="field">Links</span>private repository and live dashboard — demo on request</li></ul></section>
+
+    <nav class="pager" aria-label="Previous and next"><a class="pager__next" href="../projects/iwik.html">Warung+ (IWIK) →</a></nav>
+  </div>
+</section>
+
 </main>
 <footer class="footer">
   <div class="wrap footer__inner">
@@ -87,7 +119,7 @@
     <p class="footer__line">Farelino Alexander Kim · Nanjing · 2026</p>
   </div>
 </footer>
-<script defer src="../js/app.js"></script>
+<script defer src="../js/motion.js"></script>
 <script defer src="../js/nav.js"></script>
 </body>
 </html>

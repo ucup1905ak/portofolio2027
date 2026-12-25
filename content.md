@@ -2,7 +2,7 @@
 
 Adapted from ../CONTENT-FILL-IN.md and ../cv-draft-2026-12-16.md (verbatim copy, placeholders removed).
 
-Reference only: the site reads `data/content.json`, not this file. Edit the JSON to change what the page shows, and keep this copy in step if you edit it at all.
+Reference only: the site is pre-baked static HTML — edit the `.html` pages directly to change what the site shows, and keep this copy in step if you edit it at all.
 
 Rules: `- key: value` lines; repeat a key for several bullets.
 

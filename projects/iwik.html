@@ -37,8 +37,38 @@
     <nav id="nav-links" class="nav__links" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../projects.html" aria-current="page">Projects</a><a href="../experience.html">Experience</a><a href="../academia.html">Academia</a><a href="../creative.html">Creative</a><a href="../blog.html">Blog</a></nav>
   </div>
 </header>
-<main id="app" data-page="project:iwik" data-root="../">
-<noscript><p class="note">This site renders with JavaScript — please enable it.</p></noscript>
+<main id="app">
+
+<section class="page-head page-head--detail">
+  <div class="wrap">
+    <a class="back" href="../projects.html">← Projects</a>
+    <div class="chips"><span class="chip chip--status">public</span><span class="chip">Python</span><span class="chip">PyQt6</span><span class="chip">SQLite</span><span class="chip">ReportLab</span><span class="chip">OpenPyXL</span></div>
+    <div class="detail-icon"><span class="icon icon--lg" aria-hidden="true"><svg class="lucide lucide-store" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"></path>
+  <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"></path>
+  <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"></path>
+</svg>
+</span></div>
+    <h1>Warung+ (IWIK)</h1>
+    <p class="lead">Offline-first point-of-sale and store-management desktop app for Indonesian micro-businesses.</p>
+    <a class="btn" href="https://github.com/ucup1905ak/iwik">View source on GitHub ↗</a>
+    <div class="outcome"><div class="eyebrow">Outcome</div><p>2nd place (Juara 2) — I-WEEK #6 Point of Sales, national level, 2026; certificate 619.53/SF-FTI/2026.</p></div>
+    <figure class="media"><img src="../assets/media/project-iwik.png" alt="Warung+ (IWIK) screenshot" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="section section--detail">
+  <div class="wrap doc">
+    <section class="doc-section"><h3>Basic Information</h3><ul class="doc-list"><li><span class="field">Title / Position</span>Warung+ (IWIK) — Point of Sale desktop application</li><li><span class="field">Organization / Project</span>I-WEEK #6 Point of Sales competition — HIMSI UAJY; Team Cukuruku</li><li><span class="field">Location</span>Yogyakarta, Indonesia</li><li><span class="field">Start and end dates</span>18 April – 13 June 2026</li><li><span class="field">Type</span>Competition project, team of three</li></ul></section>
+<section class="doc-section"><h3>Background</h3><ul class="doc-list"><li><span class="field">Purpose of the role</span>An offline-first point-of-sale and store-management desktop app for micro-businesses (warung): role-based login, products and stock, suppliers and purchases, customers, cashier sales, receivables, reports, and PDF/CSV/XLSX export — all on a local SQLite file.</li></ul></section>
+<section class="doc-section"><h3>Contributions</h3><ul class="doc-list"><li><span class="field">Team contribution</span>Python + PyQt6 desktop POS on SQLite: admin/cashier login with bcrypt-hashed PINs, 100-product catalogue with images and stock flags, supplier and purchase restocking, cashier cart with discounts and cash/QRIS payment, receivables with due dates and partial payments, report charts (profit trend, payment mix, best-selling products) with moving-average profit prediction, PDF/CSV/XLSX exports, and a demo-data generator.</li></ul></section>
+<section class="doc-section"><h3>Results &amp; Achievements</h3><ul class="doc-list"><li><span class="field">Measurable outcomes</span>8-table SQLite schema; 100-product demo catalogue and 100 demo sales; report charts with profit prediction; PDF, CSV and XLSX export.</li></ul></section>
+<section class="doc-section"><h3>Supporting Evidence</h3><ul class="doc-list"><li><span class="field">Links</span><a href="https://github.com/ucup1905ak/iwik">https://github.com/ucup1905ak/iwik</a></li></ul></section>
+
+    <nav class="pager" aria-label="Previous and next"><a class="pager__prev" href="../projects/neko.html">← Behavioural AGI Harness (Neko)</a><a class="pager__next" href="../projects/cordis.html">CORDIS / CORDIS Worm →</a></nav>
+  </div>
+</section>
+
 </main>
 <footer class="footer">
   <div class="wrap footer__inner">
@@ -87,7 +117,7 @@
     <p class="footer__line">Farelino Alexander Kim · Nanjing · 2026</p>
   </div>
 </footer>
-<script defer src="../js/app.js"></script>
+<script defer src="../js/motion.js"></script>
 <script defer src="../js/nav.js"></script>
 </body>
 </html>

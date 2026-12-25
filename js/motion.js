@@ -84,3 +84,6 @@ function initMotion() {
     });
   });
 }
+
+// Pages are pre-baked HTML; this script is loaded with defer, so the DOM is ready.
+initMotion();

@@ -2,6 +2,11 @@
 
 Keep a Changelog format, SemVer.
 
+## [1.9.0] - 2026-12-25
+
+### Changed
+- Pages are now fully pre-baked static HTML: every route contains its complete `<main>` content (icons inlined, `ROOT` prefixes resolved). Client-side renderer `js/app.js` and the `data/content.js` / `posts.js` / `icons.js` data files are deleted; `js/motion.js` and `js/nav.js` are the only scripts left and run on the baked DOM (`motion.js` calls `initMotion()` itself). With JavaScript disabled all 24 pages still show their full text.
+
 ## [1.8.0] - 2026-12-25
 
 ### Changed

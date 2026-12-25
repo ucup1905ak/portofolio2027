@@ -104,7 +104,7 @@ Expected filename pattern (one per slug):
 
 ### Creative media — live Google Drive links
 
-Creative sections no longer use image slots: each entry in `data/content.json`
+Creative sections no longer use image slots: each entry in the creative page HTML
 `CREATIVE` carries `links: [[label, kind, url], …]`, rendered as a link list
 (`creativeLinks()` in js/app.js). Source list:
 `docs/creative_multimedia_portfolio_links.md` (URLs stripped of `?usp=`/`ouid`).
